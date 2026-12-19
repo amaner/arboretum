@@ -1,0 +1,55 @@
+# Artwork policy
+
+## Sources
+
+- Prefer public-domain and CC0 assets: Wikimedia Commons, Biodiversity Heritage
+  Library, Openverse and botanical literature.
+- Check the license of the actual asset, not the host site's general license. A
+  publicly viewable photograph is not permission to redistribute it.
+- CC BY: accepted, with attribution. CC BY-SA: accepted, licensed separately and
+  with its derivative obligations. NC and ND: not accepted. Custom stock
+  licenses: reviewed individually.
+- Original drawings and AI-assisted assets are accepted if their inputs and the
+  provider's terms permit the intended use. Do not claim exclusive copyright in
+  purely generated material, and label it as an artistic interpretation, not a
+  scientific specimen record.
+
+## Recording
+
+Every file in `assets/` needs an `[[asset]]` entry in `provenance.toml`:
+
+```toml
+[[asset]]
+file = "assets/silhouette.svg"
+creator = "..."
+source_url = "..."
+license = "..."
+sha256 = "..."          # sha256sum of the committed file
+method = "original vector illustration"
+modifications = ["traced with Potrace", "simplified paths"]
+```
+
+For AI-assisted assets also record provider, model, generation date, reference
+sources and editing steps. Reproducibility starts with the accepted, versioned
+asset; stochastic generation is not reproducible.
+
+`TBD` values are allowed during development and fail `arboretum validate --release`.
+
+## Processing
+
+1. Record source, creator, license, retrieval date and checksum.
+2. Compare morphology against reliable species references.
+3. Crop, remove background, normalize tonal range.
+4. Trace silhouettes with Potrace or by hand; VTracer for suitable multicolor sources.
+5. Simplify paths without losing distinctive branching.
+6. Keep fine engravings as high-resolution rasters if tracing destroys detail.
+7. Assign semantic color roles to vector groups or raster masks.
+8. Review visually before accepting.
+
+## SVG rules
+
+- SVG is the canonical format for silhouettes and composition templates.
+- Keep a `viewBox`.
+- No scripts, event handlers or external references (`href`, `src` or `url()`
+  pointing outside the document). Validation rejects them.
+- Silhouettes are a single flat color with a clean outline.

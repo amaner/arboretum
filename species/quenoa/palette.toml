@@ -1,0 +1,21 @@
+schema_version = 1
+
+[dark]
+background = "#202925"     # Volcanic Obsidian
+surface = "#29342E"        # Basalt
+selection = "#38443C"      # Volcanic Ash
+foreground = "#F4F2EB"     # Salt Flats
+muted = "#B2B8AA"          # Pumice
+accent = "#C17B50"         # Weathered Copper
+accent_bright = "#DEA17B"  # Fresh Bark
+secondary = "#89977F"      # Queñoa Sage
+info = "#83A9C0"           # Alpine Sky
+error = "#E49383"          # Warm Red
+warning = "#E3CA8C"        # Alpine Gold
+success = "#B1C39B"        # Bright Sage
+
+# Omarchy 4.x replaces ANSI 0 with background and ANSI 7 with foreground;
+# the values here apply on Omarchy 3.x and other targets.
+[dark.ansi]
+normal = ["#38443C", "#C47165", "#89977F", "#C7AD70", "#7295AB", "#A48CA6", "#7CA9A0", "#D5D9CF"]
+bright = ["#69786D", "#E49383", "#B1C39B", "#E3CA8C", "#9ABCD1", "#C6A9C8", "#A0CDC2", "#F4F2EB"]

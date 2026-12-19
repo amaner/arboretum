@@ -1,0 +1,20 @@
+# One [[asset]] entry per file in assets/. "TBD" values fail
+# `arboretum validate --release`.
+
+[[asset]]
+file = "assets/silhouette.svg"
+creator = "TBD"
+source_url = "TBD"
+license = "TBD"
+sha256 = "TBD"
+method = "original vector illustration"
+modifications = []
+
+[[asset]]
+file = "assets/specimen.svg"
+creator = "TBD"
+source_url = "TBD"
+license = "TBD"
+sha256 = "TBD"
+method = "TBD"
+modifications = []

@@ -1,0 +1,24 @@
+schema_version = 1
+id = "quenoa"
+name = "Queñoa"
+scientific_name = "Polylepis tarapacana"
+family = "Rosaceae"
+region = "Andean Altiplano"
+# Taxonomy, family and region still need checking against botanical sources
+# before publication (project plan, section 3).
+
+[morphology]
+growth_form = "irregular spreading"
+trunk = "gnarled"
+branching = "asymmetric"
+foliage = "small compound evergreen"
+bark = "exfoliating"
+
+[assets]
+silhouette = "assets/silhouette.svg"
+specimen = "assets/specimen.svg"
+
+[composition]
+subject_scale = 0.65
+anchor = "center"
+texture_intensity = 0.0

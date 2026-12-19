@@ -1,0 +1,34 @@
+[project]
+name = "arboretum"
+version = "0.1.0.dev0"
+description = "Botanical desktop themes generated from species data and artwork"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+# Needed once the renderer and target adapters are implemented.
+render = [
+    "jinja2>=3.1",
+    "pillow>=11.0",
+]
+
+[project.scripts]
+arboretum = "arboretum.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/arboretum"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

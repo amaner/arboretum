@@ -1,0 +1,48 @@
+# Arboretum
+
+Desktop themes inspired by remarkable trees. Each theme pairs a botanically
+motivated palette with a recognizable silhouette and restrained botanical artwork.
+
+> **Status:** early development. No theme is installable yet.
+
+## Species
+
+| Theme | Species | Status |
+|---|---|---|
+| Queñoa | *Polylepis tarapacana* | Palette drafted; artwork not yet acquired |
+
+## Targets
+
+- **Omarchy 3.3.0 – 4.6.1:** in progress. See [docs/omarchy-compatibility.md](docs/omarchy-compatibility.md).
+- **COSMIC (Pop!_OS 24.04 LTS):** planned.
+
+## Development
+
+Requires Python 3.11+ and [uv](https://docs.astral.sh/uv/).
+
+```bash
+uv sync
+uv run arboretum list
+uv run arboretum validate quenoa
+uv run pytest
+```
+
+Only `list` and `validate` work so far. Run `arboretum validate --release` to also
+require complete artwork provenance; it fails until real assets are added.
+
+## Layout
+
+```text
+species/<id>/        species.toml, palette.toml, provenance.toml, assets/
+src/arboretum/       models, validation, CLI, artwork renderer, target adapters
+tests/               unit tests, fixtures, golden snapshots
+docs/                project plan, architecture, artwork policy, compatibility notes
+```
+
+The full charter is in [docs/project-plan.md](docs/project-plan.md).
+
+## Licensing
+
+Code is MIT-licensed (see [LICENSE](LICENSE)). Original artwork is intended to be
+CC0 where rights permit; third-party assets keep their own licenses, recorded in
+each species' `provenance.toml`.

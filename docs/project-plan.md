@@ -372,11 +372,11 @@ No schedule is imposed: this is a personal open-source project. Each milestone s
 
 ## 14. First development session
 
-- [ ] Create the `arboretum` repository (name availability not checked).
-- [ ] Add this plan under `docs/` and create a short README.
+- [x] Create the `arboretum` repository (name availability not checked).
+- [x] Add this plan under `docs/` and create a short README.
 - [x] Trace the Omarchy theme contract across releases (`docs/omarchy-compatibility.md`).
 - [ ] Save a known-good 4.6.1 theme fixture and set up a 3.x test VM.
-- [ ] Create Queñoa species and palette TOML files.
+- [x] Create Queñoa species and palette TOML files.
 - [ ] Obtain or draw a botanically credible silhouette with documented rights.
 - [ ] Render copper-on-obsidian wallpaper at native monitor resolution.
 - [ ] Build the manual Queñoa theme from the verified contract.

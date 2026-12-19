@@ -1,0 +1,111 @@
+from pathlib import Path
+
+from arboretum.validate import validate_all, validate_species
+
+from .conftest import SPECIES_ROOT
+
+
+def messages(report):
+    return [str(i) for i in report.issues]
+
+
+def write(path: Path, old: str, new: str) -> None:
+    text = path.read_text()
+    assert old in text, old
+    path.write_text(text.replace(old, new, 1))
+
+
+def test_quenoa_valid_in_development():
+    report = validate_species(SPECIES_ROOT / "quenoa")
+    assert report.ok, messages(report)
+    s = report.species
+    assert s.id == "quenoa"
+    assert s.scientific_name == "Polylepis tarapacana"
+    assert s.dark.roles["accent"] == "#C17B50"
+    assert len(s.dark.ansi_normal) == len(s.dark.ansi_bright) == 8
+    assert s.light is None
+    assert s.composition.subject_scale == 0.65
+
+
+def test_quenoa_fails_release_until_artwork_exists():
+    report = validate_species(SPECIES_ROOT / "quenoa", release=True)
+    assert not report.ok
+    text = "\n".join(messages(report))
+    assert "does not exist yet" in text
+    assert "placeholder values" in text
+
+
+def test_ansi_must_have_eight_colors(species_copy):
+    write(species_copy / "palette.toml", '"#D5D9CF"]', "]")
+    report = validate_species(species_copy)
+    assert not report.ok
+    assert any("exactly 8 colors, found 7" in m for m in messages(report))
+
+
+def test_invalid_hex_reported(species_copy):
+    write(species_copy / "palette.toml", 'accent = "#C17B50"', 'accent = "copper"')
+    report = validate_species(species_copy)
+    assert any("accent = 'copper' is not a #RRGGBB color" in m for m in messages(report))
+
+
+def test_missing_role_reported(species_copy):
+    write(species_copy / "palette.toml", 'success = "#B1C39B"', "")
+    report = validate_species(species_copy)
+    assert any("missing role 'success'" in m for m in messages(report))
+
+
+def test_asset_path_must_stay_inside_species(species_copy):
+    write(species_copy / "species.toml", '"assets/silhouette.svg"', '"../../etc/passwd"')
+    report = validate_species(species_copy)
+    assert any("outside the species directory" in m for m in messages(report))
+
+
+def test_composition_bounds(species_copy):
+    write(species_copy / "species.toml", "subject_scale = 0.65", "subject_scale = 1.5")
+    write(species_copy / "species.toml", 'anchor = "center"', 'anchor = "middle"')
+    report = validate_species(species_copy)
+    text = "\n".join(messages(report))
+    assert "subject_scale must be in (0, 1]" in text
+    assert "anchor must be one of" in text
+
+
+def test_id_must_match_directory(species_copy):
+    write(species_copy / "species.toml", 'id = "quenoa"', 'id = "socotra"')
+    report = validate_species(species_copy)
+    assert any("must match the directory name" in m for m in messages(report))
+
+
+def test_unsafe_svg_rejected(species_copy):
+    (species_copy / "assets" / "silhouette.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10">'
+        '<image href="https://example.com/x.png"/><script>alert(1)</script></svg>'
+    )
+    report = validate_species(species_copy)
+    text = "\n".join(messages(report))
+    assert "script" in text
+    assert "external resource" in text
+
+
+def test_checksum_mismatch_detected(species_copy):
+    svg = species_copy / "assets" / "silhouette.svg"
+    svg.write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"/>')
+    write(species_copy / "provenance.toml", 'sha256 = "TBD"', 'sha256 = "' + "0" * 64 + '"')
+    report = validate_species(species_copy)
+    assert any("sha256 does not match" in m for m in messages(report))
+
+
+def test_low_contrast_is_a_warning(species_copy):
+    write(species_copy / "palette.toml", 'muted = "#B2B8AA"', 'muted = "#2A332E"')
+    report = validate_species(species_copy)
+    assert report.ok
+    assert any("muted on background" in str(w) for w in report.warnings)
+
+
+def test_duplicate_ids_across_species(species_copy):
+    twin = species_copy.parent / "quenoa-2"
+    twin.mkdir()
+    for name in ("species.toml", "palette.toml", "provenance.toml"):
+        (twin / name).write_text((species_copy / name).read_text())
+    reports = {r.species_id: r for r in validate_all(species_copy.parent)}
+    assert reports["quenoa"].ok
+    assert not reports["quenoa-2"].ok
