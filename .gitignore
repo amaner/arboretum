@@ -13,3 +13,6 @@ __pycache__/
 .vscode/
 .idea/
 .DS_Store
+
+# Style references supplied for species artwork; not redistributed
+species/*/reference/

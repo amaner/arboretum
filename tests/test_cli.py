@@ -11,7 +11,7 @@ def test_list(capsys):
 def test_validate_exit_codes(capsys):
     root = ["--species-dir", str(SPECIES_ROOT)]
     assert main(root + ["validate", "quenoa"]) == 0
-    assert main(root + ["validate", "quenoa", "--release"]) == 1
+    assert main(root + ["validate", "quenoa", "--release"]) == 0
     assert main(root + ["validate", "no-such-tree"]) == 2
 
 

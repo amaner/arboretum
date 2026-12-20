@@ -27,12 +27,21 @@ def test_quenoa_valid_in_development():
     assert s.composition.subject_scale == 0.65
 
 
-def test_quenoa_fails_release_until_artwork_exists():
+def test_quenoa_passes_release():
     report = validate_species(SPECIES_ROOT / "quenoa", release=True)
-    assert not report.ok
-    text = "\n".join(messages(report))
-    assert "does not exist yet" in text
-    assert "placeholder values" in text
+    assert report.ok, messages(report)
+    assert not report.warnings, messages(report)
+
+
+def test_missing_asset_and_placeholders_fail_release(species_copy):
+    (species_copy / "assets" / "specimen.svg").unlink()
+    text = (species_copy / "provenance.toml").read_text()
+    (species_copy / "provenance.toml").write_text(text.replace('license = "CC0-1.0"', 'license = "TBD"', 1))
+    assert validate_species(species_copy).ok
+    report = validate_species(species_copy, release=True)
+    joined = "\n".join(messages(report))
+    assert "does not exist yet" in joined
+    assert "placeholder values: license" in joined
 
 
 def test_ansi_must_have_eight_colors(species_copy):
@@ -62,7 +71,7 @@ def test_asset_path_must_stay_inside_species(species_copy):
 
 def test_composition_bounds(species_copy):
     write(species_copy / "species.toml", "subject_scale = 0.65", "subject_scale = 1.5")
-    write(species_copy / "species.toml", 'anchor = "center"', 'anchor = "middle"')
+    write(species_copy / "species.toml", 'anchor = "left"', 'anchor = "middle"')
     report = validate_species(species_copy)
     text = "\n".join(messages(report))
     assert "subject_scale must be in (0, 1]" in text
@@ -89,7 +98,6 @@ def test_unsafe_svg_rejected(species_copy):
 def test_checksum_mismatch_detected(species_copy):
     svg = species_copy / "assets" / "silhouette.svg"
     svg.write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"/>')
-    write(species_copy / "provenance.toml", 'sha256 = "TBD"', 'sha256 = "' + "0" * 64 + '"')
     report = validate_species(species_copy)
     assert any("sha256 does not match" in m for m in messages(report))
 

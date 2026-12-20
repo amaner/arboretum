@@ -9,7 +9,7 @@ motivated palette with a recognizable silhouette and restrained botanical artwor
 
 | Theme | Species | Status |
 |---|---|---|
-| Queñoa | *Polylepis tarapacana* | Palette drafted; artwork not yet acquired |
+| Queñoa | *Polylepis tarapacana* | Palette in daily use; silhouette and herbarium artwork v1 |
 
 ## Targets
 
@@ -28,7 +28,11 @@ uv run pytest
 ```
 
 Only `list` and `validate` work so far. Run `arboretum validate --release` to also
-require complete artwork provenance; it fails until real assets are added.
+require every asset to exist with complete provenance.
+
+Species artwork is drawn by deterministic scripts in `species/<id>/art/`; the
+generated SVGs in `assets/` are committed, and a test checks that the scripts
+reproduce them exactly.
 
 ## Layout
 

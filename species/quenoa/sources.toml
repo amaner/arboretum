@@ -90,3 +90,26 @@ sha256 = "76d20017ff160e31f9fde80bef621ce8ec246b7906e18b7835dc3aa8ddf8fd4a"
 use = "interim-background"
 note = "Spreading low canopy; used as backgrounds/2 in the hand-built reference theme."
 
+# Style references supplied by the project owner (2026-12-19). Kept in
+# reference/ (ignored by Git) and used only for composition and style. Nothing is
+# traced or copied from them, so the original artwork can be CC0.
+
+[[source]]
+title = "Gnarled Queñoa Tree Silhouette"
+file = "reference/style-silhouette.png"
+creator = "supplied by project owner; origin not recorded"
+license = "not for redistribution"
+size = "1672x941"
+sha256 = "4ba9fa243f654eaac585e029ea1b70b0f614a1b238fba2b7983301c98895f1fc"
+use = "style-reference"
+note = "Copper silhouette on obsidian, subject left, negative space right, lacy foliage pads, two leaning stems."
+
+[[source]]
+title = "Vintage Botanical Plate: Gnarled Tree and Floral Studies"
+file = "reference/style-herbarium.png"
+creator = "supplied by project owner; origin not recorded"
+license = "not for redistribution"
+size = "1672x941"
+sha256 = "1f614d41e58c5a42041e53bbccfb4412c94714704ff697eef35011418049bd97"
+use = "style-reference"
+note = "Engraved plate: tree left, detail studies right, thin gold frame. Its white five-petalled flowers and large serrated leaflets are not Polylepis; take layout and engraving style only."

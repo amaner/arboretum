@@ -20,5 +20,5 @@ specimen = "assets/specimen.svg"
 
 [composition]
 subject_scale = 0.65
-anchor = "center"
+anchor = "left"
 texture_intensity = 0.0

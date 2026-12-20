@@ -53,3 +53,16 @@ asset; stochastic generation is not reproducible.
 - No scripts, event handlers or external references (`href`, `src` or `url()`
   pointing outside the document). Validation rejects them.
 - Silhouettes are a single flat color with a clean outline.
+- Colors are semantic, never baked in. Ink uses `currentColor`. Shapes that must
+  hide what lies behind them (engraving fills, plate background) use the class
+  `paper`, defined in one `<style>` rule that the composer rewrites with the
+  target background color.
+
+## Drawn by script
+
+An asset may be drawn by a deterministic script in `species/<id>/art/`, as
+Queñoa's are. The committed SVG is still the canonical asset. The script is its
+source, recorded in `provenance.toml` as `source_url`, and
+`tests/test_artwork.py` checks that it reproduces the SVG byte for byte. Style
+references live in `species/<id>/reference/`, which Git ignores. They guide
+composition only and are never traced, so the result can be CC0.

@@ -378,12 +378,12 @@ No schedule is imposed: this is a personal open-source project. Each milestone s
 - [x] Save a known-good 4.6.1 theme fixture (`tests/fixtures/omarchy/4.6.1/`).
 - [ ] Set up a 3.x test VM.
 - [x] Create Queñoa species and palette TOML files.
-- [ ] Obtain or draw a botanically credible silhouette with documented rights.
+- [x] Obtain or draw a botanically credible silhouette with documented rights (`species/quenoa/art/silhouette.py`, CC0).
 - [ ] Render copper-on-obsidian wallpaper at native monitor resolution.
 - [x] Build the manual Queñoa theme from the verified contract (`~/.config/omarchy/themes/quenoa`, interim photo backgrounds; reference palette in `tests/fixtures/omarchy/reference/quenoa/`).
 - [x] Collect candidate source images with licenses and checksums (`species/quenoa/sources.toml`).
-- [ ] Use it for a normal coding session and refine contrast and colors.
-- [ ] Acquire a suitable botanical illustration and implement the first herbarium template.
+- [x] Use it for a normal coding session and refine contrast and colors (2026-12-19, Omarchy 4.6.1: VS Code, terminal, Chromium, system monitor and others look good; no palette changes needed. Interim photo background to be replaced by Arboretum artwork).
+- [x] Draw the first herbarium plate (`species/quenoa/art/herbarium.py`, CC0). The composer template is still to come.
 - [ ] Extract reusable code only after the manual reference theme works.
 
 ## 15. Licensing and community

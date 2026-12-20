@@ -190,7 +190,7 @@ cannot be targeted elsewhere.
 | 3.3.3 | – | – | – | – | – | – |
 | 3.8.4 | – | – | – | – | – | – |
 | 4.0.6 | – | – | – | – | – | – |
-| 4.6.1 | – | – | – | – | – | – |
+| 4.6.1 | – (hand-built in `~/.config`, not via `omarchy theme install`) | ok (from Forest Night) | ok | ok | – | ok (interim photo) |
 
 Use a disposable VM or a separate user account. Record the exact release tag tested.
 
