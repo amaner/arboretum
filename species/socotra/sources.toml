@@ -1,0 +1,32 @@
+# Style references supplied by the project owner (2026-12-19). Kept in
+# reference/ (ignored by Git) and used only for composition and style. Nothing is
+# traced or copied from them, so the original artwork can be CC0.
+
+[[source]]
+title = "Socotra Dragon Blood Tree Silhouette"
+file = "reference/style-silhouette.png"
+creator = "supplied by project owner; origin not recorded"
+license = "not for redistribution"
+size = "1672x941"
+sha256 = "d7be48d1627e61e0a5527278cf49f81c4bb52ab3f3dda77ca426736b45087c02"
+use = "style-reference"
+note = "Cinnabar silhouette on abyssal teal, subject left, flat umbrella crown of spiky leaf tufts, stout trunk, shrubs and rocks."
+
+[[source]]
+title = "Vintage Dragon Blood Tree Botanical Plate"
+file = "reference/style-herbarium.png"
+creator = "supplied by project owner; origin not recorded"
+license = "not for redistribution"
+size = "1672x941"
+sha256 = "c429d2164979f820b35989461c1f7a122fd00956a31122927e03945b05596d65"
+use = "style-reference"
+note = "Plate with tree and landscape, leaf tuft, flower panicle, berries, flower, bud and resin-bleeding bark. Its bark is fissured; the species has smooth grey bark."
+
+[[source]]
+title = "Owner's palette and fact notes"
+file = "reference/notes.md"
+creator = "project owner"
+license = "project notes"
+sha256 = "ed86cd06506ae7cb4f02b93f23e72a046000ec00a72191c9c905fe51afa1664a"
+use = "palette"
+note = "Cinnabar Coast palette and ANSI colours adopted; error, warning and success added from its ANSI brights."

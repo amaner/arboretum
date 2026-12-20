@@ -10,6 +10,8 @@ from .conftest import SPECIES_ROOT
 ART = [
     ("quenoa", "silhouette.py", "silhouette.svg"),
     ("quenoa", "herbarium.py", "specimen.svg"),
+    ("socotra", "silhouette.py", "silhouette.svg"),
+    ("socotra", "herbarium.py", "specimen.svg"),
 ]
 
 

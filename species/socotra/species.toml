@@ -1,0 +1,54 @@
+schema_version = 1
+id = "socotra"
+name = "Socotra"
+scientific_name = "Dracaena cinnabari"
+family = "Asparagaceae"
+region = "Socotra, Yemen"
+authority = "Balf.f."
+elevation_m = [300, 1480]
+
+[morphology]
+growth_form = "umbrella-shaped crown on a single stout trunk"
+trunk = "single, smooth grey bark"
+branching = "repeated dichotomous forking after flowering or injury"
+foliage = "dense tufts of stiff sword-shaped leaves at the branch tips"
+bark = "smooth, grey; exudes red resin when wounded"
+
+[assets]
+silhouette = "assets/silhouette.svg"
+specimen = "assets/specimen.svg"
+
+[composition]
+subject_scale = 0.8
+anchor = "left"
+texture_intensity = 0.0
+
+# Facts shown in the theme README and, where `plate` is set, engraved on the
+# herbarium plate. Every fact needs a source; release requires verified = true.
+
+[[fact]]
+text = "Found only on the island of Socotra, off the Horn of Africa, at about 300 to 1,480 m. It dominates the vegetation above 600 m."
+plate = "300 – 1 480 m"
+source = "hubalkova-2017"
+verified = true
+
+[[fact]]
+text = "Its widely spread branches and tightly packed leaves may increase the surface on which water condenses from passing fogs and mists, and the umbrella crown shades the ground around the trunk, reducing evaporation."
+source = "hubalkova-2017"
+verified = true
+
+[[fact]]
+text = "Since ancient times it has been tapped for a blood-red medicinal resin: the dragon's blood that gives the tree its common name."
+source = "hubalkova-2017"
+verified = true
+
+[[fact]]
+text = "Goats browse almost all of its natural regeneration, so few young trees reach maturity outside protected sites."
+source = "hubalkova-2017"
+verified = true
+
+[[reference]]
+id = "hubalkova-2017"
+citation = "Hubálková, I., Maděra, P. & Volařík, D. (2017). Growth dynamics of Dracaena cinnabari under controlled conditions as the most effective way to protect endangered species. Saudi Journal of Biological Sciences 24(7): 1445-1452."
+url = "https://doi.org/10.1016/j.sjbs.2015.09.011"
+checked = "2026-12-19: introduction read for elevation, crown, resin and browsing statements"

@@ -1,0 +1,34 @@
+schema_version = 1
+
+# Cinnabar Coast: dragon's blood resin against the deep water of the Arabian Sea.
+[dark]
+background = "#142B30"
+surface = "#1D383D"
+selection = "#2C464B"
+foreground = "#F0E5D0"
+muted = "#D8C5A5"
+accent = "#C65D55"
+accent_bright = "#E58B7E"
+secondary = "#84966F"
+info = "#8CAEB5"
+error = "#E58B7E"
+warning = "#E7C58D"
+success = "#B1C49A"
+
+# Names given to each role: they tell the species' landscape.
+[dark.names]
+background = "Abyssal Teal"
+surface = "Deep Lagoon"
+selection = "Tidal Slate"
+foreground = "Ivory Sand"
+muted = "Limestone"
+accent = "Cinnabar"
+accent_bright = "Resin Glow"
+secondary = "Canopy Olive"
+info = "Arabian Mist"
+
+# Omarchy 4.x replaces ANSI 0 with background and ANSI 7 with foreground;
+# the values here apply on Omarchy 3.x and other targets.
+[dark.ansi]
+normal = ["#2C464B", "#C65D55", "#84966F", "#C9A46C", "#719DB8", "#B18BA5", "#79AEA9", "#D8C5A5"]
+bright = ["#617A7E", "#E58B7E", "#B1C49A", "#E7C58D", "#9DC2DA", "#D2ADC8", "#A5D3CC", "#F0E5D0"]

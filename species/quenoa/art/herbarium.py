@@ -25,6 +25,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from arboretum.artwork.draw import frame, lines, path, polyline, rot, text  # noqa: E402
 from silhouette import (  # noqa: E402
     SEED,
     Point,
@@ -41,33 +42,12 @@ W, H = 1600, 900
 PAPER_DEFAULT = "#202925"
 
 
-def path(d: str, *, cls: str = "", sw: float | None = None, fill: str | None = None) -> str:
-    attrs = [f'd="{d}"']
-    if cls:
-        attrs.append(f'class="{cls}"')
-    if fill is not None:
-        attrs.append(f'fill="{fill}"')
-    if sw is not None:
-        attrs.append(f'stroke="currentColor" stroke-width="{sw:.2f}"')
-    return f"<path {' '.join(attrs)}/>"
 
 
-def polyline(points: list[Point]) -> str:
-    return "M" + "L".join(f"{fmt(x)} {fmt(y)}" for x, y in points)
 
 
-def lines(segments: list[list[Point]], sw: float) -> str:
-    d = "".join(polyline(s) for s in segments if len(s) >= 2)
-    return f'<path d="{d}" fill="none" stroke="currentColor" stroke-width="{sw:.2f}" stroke-linecap="round"/>'
 
 
-def rot(p: Point, a: float, origin: Point = (0.0, 0.0)) -> Point:
-    c, s = math.cos(a), math.sin(a)
-    x, y = p[0] - origin[0], p[1] - origin[1]
-    return (origin[0] + x * c - y * s, origin[1] + x * s + y * c)
-
-
-# --- the engraved tree -------------------------------------------------------
 
 def engraved_tree(rng: random.Random, scale: float) -> list[str]:
     d, stems, pads, _ = build_tree(SEED)
@@ -458,15 +438,6 @@ def elevation_vignette(rng: random.Random, x0: float, base_y: float, width: floa
     return out, (flank(1, ty) + 38, ty)
 
 
-def text(x: float, y: float, content: str, size: float, *, italic: bool = False, anchor: str = "middle", spacing: float = 0) -> str:
-    from xml.sax.saxutils import escape
-
-    style = ' font-style="italic"' if italic else ""
-    ls = f' letter-spacing="{spacing}"' if spacing else ""
-    return (
-        f'<text x="{fmt(x)}" y="{fmt(y)}" font-family="EB Garamond, Noto Serif, Liberation Serif, serif" '
-        f'font-size="{size}"{style}{ls} text-anchor="{anchor}" fill="currentColor" stroke="none">{escape(content)}</text>'
-    )
 
 
 def species_data() -> dict:
@@ -541,13 +512,6 @@ def bark_curl(rng: random.Random, x0: float, y0: float, w: float, h: float) -> l
     return defs + out
 
 
-def frame() -> list[str]:
-    return [
-        f'<rect x="14" y="14" width="{W - 28}" height="{H - 28}" fill="none" stroke="currentColor" stroke-width="1.4"/>',
-        f'<rect x="21" y="21" width="{W - 42}" height="{H - 42}" fill="none" stroke="currentColor" stroke-width="0.6"/>',
-    ]
-
-
 # --- composition ------------------------------------------------------------
 
 def draw() -> str:
@@ -615,7 +579,7 @@ def draw() -> str:
             *defs,
             "</defs>",
             f'<rect class="paper" width="{W}" height="{H}"/>',
-            *frame(),
+            *frame(W, H),
             f'<g transform="translate({fmt(tx)} {fmt(ty)}) scale({scale:.4f})">',
             *ground,
             *tree,

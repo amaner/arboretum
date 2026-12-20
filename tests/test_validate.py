@@ -145,3 +145,12 @@ def test_elevation_bounds(species_copy):
     write(species_copy / "species.toml", "elevation_m = [3400, 5013]", "elevation_m = [5013, 3400]")
     report = validate_species(species_copy)
     assert any("elevation_m must be" in m for m in messages(report))
+
+
+def test_socotra_is_release_ready():
+    report = validate_species(SPECIES_ROOT / "socotra", release=True)
+    assert report.ok, [str(e) for e in report.errors]
+    s = report.species
+    assert s.elevation_m == (300, 1480)
+    assert s.authority == "Balf.f."
+    assert all(f.verified for f in s.facts)
