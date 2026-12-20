@@ -14,7 +14,7 @@ herbarium plate, and a palette whose colours are named for the tree's landscape.
 
 | Theme | Species | Status |
 |---|---|---|
-| [Ginkgo](#ginkgo--ginkgo-biloba) | *Ginkgo biloba* | New: palette in trial on Omarchy 4.6.1; silhouette and herbarium artwork v1 |
+| [Ginkgo](#ginkgo--ginkgo-biloba) | *Ginkgo biloba* | Palette approved on Omarchy 4.6.1; silhouette and herbarium artwork v1 |
 | [Queñoa](#queñoa--polylepis-tarapacana) | *Polylepis tarapacana* | Palette in daily use on Omarchy 4.6.1; silhouette and herbarium artwork v1 |
 | [Socotra](#socotra--dracaena-cinnabari) | *Dracaena cinnabari* | New: palette in trial on Omarchy 4.6.1; silhouette and herbarium artwork v1 |
 
@@ -22,7 +22,7 @@ herbarium plate, and a palette whose colours are named for the tree's landscape.
 
 Ginkgoaceae · China
 
-**Status:** New: palette in trial on Omarchy 4.6.1; silhouette and herbarium artwork v1
+**Status:** Palette approved on Omarchy 4.6.1; silhouette and herbarium artwork v1
 
 > The last survivor of an ancient lineage: alone in its genus, family and order, and its genus, dating to the early Jurassic about 200 million years ago, is the oldest of any living seed plant.
 

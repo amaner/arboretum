@@ -6,7 +6,7 @@ family = "Ginkgoaceae"
 region = "China"
 authority = "L."
 # One line of progress, shown in the README gallery (`arboretum readme`).
-status = "New: palette in trial on Omarchy 4.6.1; silhouette and herbarium artwork v1"
+status = "Palette approved on Omarchy 4.6.1; silhouette and herbarium artwork v1"
 
 [morphology]
 growth_form = "single straight trunk; crown ovoid, often asymmetric, primary branches ascending at about 45 degrees"
