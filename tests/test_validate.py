@@ -24,7 +24,7 @@ def test_quenoa_valid_in_development():
     assert s.dark.roles["accent"] == "#C17B50"
     assert len(s.dark.ansi_normal) == len(s.dark.ansi_bright) == 8
     assert s.light is None
-    assert s.composition.subject_scale == 0.65
+    assert s.composition.subject_scale == 0.82
 
 
 def test_quenoa_passes_release():
@@ -70,7 +70,7 @@ def test_asset_path_must_stay_inside_species(species_copy):
 
 
 def test_composition_bounds(species_copy):
-    write(species_copy / "species.toml", "subject_scale = 0.65", "subject_scale = 1.5")
+    write(species_copy / "species.toml", "subject_scale = 0.82", "subject_scale = 1.5")
     write(species_copy / "species.toml", 'anchor = "left"', 'anchor = "middle"')
     report = validate_species(species_copy)
     text = "\n".join(messages(report))

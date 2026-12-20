@@ -45,5 +45,11 @@ Each `species/<id>/` holds:
 
 ## Status
 
-Implemented: data model, validation, the `list`, `validate` and `notes` commands.
-Stubs: renderer, `render`, `build`, `preview`, and both target adapters.
+Implemented: data model, validation, composer and rasterizer (`render`), the Omarchy
+adapter (`build --target omarchy`), and the `list`, `validate` and `notes` commands.
+Stubs: `preview` and the COSMIC adapter.
+
+Rasterization currently uses librsvg's `rsvg-convert`, recorded in each package's
+`manifest.toml`. Moving to a pinned resvg and bundling an open-licensed serif font
+for plate captions are still to do: until then, caption glyphs depend on the fonts
+installed on the build machine.

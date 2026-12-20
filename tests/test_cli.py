@@ -16,7 +16,7 @@ def test_validate_exit_codes(capsys):
 
 
 def test_unimplemented_commands_fail(capsys):
-    assert main(["render", "quenoa"]) == 2
+    assert main(["preview", "quenoa"]) == 2
     assert "not implemented" in capsys.readouterr().err
 
 

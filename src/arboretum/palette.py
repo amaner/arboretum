@@ -58,3 +58,12 @@ def contrast_ratio(a: str, b: str) -> float:
     la, lb = relative_luminance(a), relative_luminance(b)
     hi, lo = max(la, lb), min(la, lb)
     return (hi + 0.05) / (lo + 0.05)
+
+
+def mix(start: str, end: str, percent: float) -> str:
+    """Blend `start` toward `end` by `percent` (0-100), rounding half up per
+    channel: the same arithmetic as Omarchy's resolver, so derived shades match."""
+    scaled = max(0, min(10000, round(percent * 100)))
+    a, b = hex_to_rgb(start), hex_to_rgb(end)
+    channels = ((x * (10000 - scaled) + y * scaled + 5000) // 10000 for x, y in zip(a, b))
+    return "#" + "".join(f"{c:02X}" for c in channels)

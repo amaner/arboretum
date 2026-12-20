@@ -3,7 +3,7 @@
 Desktop themes inspired by remarkable trees. Each theme pairs a botanically
 motivated palette with a recognizable silhouette and restrained botanical artwork.
 
-> **Status:** early development. No theme is installable yet.
+> **Status:** early development. Queñoa builds as an installable Omarchy theme.
 
 ## Species
 
@@ -23,12 +23,16 @@ Requires Python 3.11+ and [uv](https://docs.astral.sh/uv/).
 ```bash
 uv sync
 uv run arboretum list
-uv run arboretum validate quenoa
+uv run arboretum validate quenoa --release
+uv run arboretum render quenoa --style herbarium --size 3440x1440
+uv run arboretum build quenoa --target omarchy     # -> dist/omarchy-quenoa-theme/
+uv run arboretum notes quenoa
 uv run pytest
 ```
 
-Only `list` and `validate` work so far. Run `arboretum validate --release` to also
-require every asset to exist with complete provenance.
+Rendering needs `rsvg-convert` (librsvg). `build` only packages a species that
+passes release validation: every asset present, provenance complete, every fact
+verified. `preview` and the COSMIC target are not implemented yet.
 
 Species artwork is drawn by deterministic scripts in `species/<id>/art/`; the
 generated SVGs in `assets/` are committed, and a test checks that the scripts

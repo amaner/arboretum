@@ -11,6 +11,7 @@ class PaletteVariant:
     roles: dict[str, str]
     ansi_normal: tuple[str, ...]
     ansi_bright: tuple[str, ...]
+    names: dict[str, str] = field(default_factory=dict)  # role -> evocative name
 
 
 @dataclass(frozen=True)

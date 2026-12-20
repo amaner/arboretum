@@ -372,8 +372,9 @@ class _Validator:
         for role in REQUIRED_ROLES:
             if role not in section:
                 self.error(f, f"[{mode}] is missing role {role!r}")
+        names = self.check_names(mode, section.get("names", {}))
         for key, value in section.items():
-            if key == "ansi":
+            if key in ("ansi", "names"):
                 continue
             if not is_hex_color(value):
                 self.error(f, f"[{mode}] {key} = {value!r} is not a #RRGGBB color")
@@ -392,7 +393,22 @@ class _Validator:
         if len(self.report.errors) > start:
             return None
         self.check_contrast(mode, roles)
-        return PaletteVariant(roles=roles, ansi_normal=tuple(normal), ansi_bright=tuple(bright))
+        return PaletteVariant(roles=roles, ansi_normal=tuple(normal), ansi_bright=tuple(bright), names=names)
+
+    def check_names(self, mode: str, names: object) -> dict[str, str]:
+        f = "palette.toml"
+        if not isinstance(names, dict):
+            self.error(f, f"[{mode}.names] must be a table of role = \"name\"")
+            return {}
+        out = {}
+        for role, name in names.items():
+            if role not in REQUIRED_ROLES:
+                self.error(f, f"[{mode}.names] names unknown role {role!r}")
+            elif not isinstance(name, str) or not name.strip():
+                self.error(f, f"[{mode}.names] {role} must be a non-empty string")
+            else:
+                out[role] = name
+        return out
 
     def check_ansi(self, mode: str, name: str, value: object) -> list[str]:
         f = "palette.toml"

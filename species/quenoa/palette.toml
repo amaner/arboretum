@@ -1,18 +1,33 @@
 schema_version = 1
 
 [dark]
-background = "#202925"     # Volcanic Obsidian
-surface = "#29342E"        # Basalt
-selection = "#38443C"      # Volcanic Ash
-foreground = "#F4F2EB"     # Salt Flats
-muted = "#B2B8AA"          # Pumice
-accent = "#C17B50"         # Weathered Copper
-accent_bright = "#DEA17B"  # Fresh Bark
-secondary = "#89977F"      # Queñoa Sage
-info = "#83A9C0"           # Alpine Sky
-error = "#E49383"          # Warm Red
-warning = "#E3CA8C"        # Alpine Gold
-success = "#B1C39B"        # Bright Sage
+background = "#202925"
+surface = "#29342E"
+selection = "#38443C"
+foreground = "#F4F2EB"
+muted = "#B2B8AA"
+accent = "#C17B50"
+accent_bright = "#DEA17B"
+secondary = "#89977F"
+info = "#83A9C0"
+error = "#E49383"
+warning = "#E3CA8C"
+success = "#B1C39B"
+
+# Names given to each role: they tell the species' landscape.
+[dark.names]
+background = "Volcanic Obsidian"
+surface = "Basalt"
+selection = "Volcanic Ash"
+foreground = "Salt Flats"
+muted = "Pumice"
+accent = "Weathered Copper"
+accent_bright = "Fresh Bark"
+secondary = "Queñoa Sage"
+info = "Alpine Sky"
+error = "Warm Red"
+warning = "Alpine Gold"
+success = "Bright Sage"
 
 # Omarchy 4.x replaces ANSI 0 with background and ANSI 7 with foreground;
 # the values here apply on Omarchy 3.x and other targets.

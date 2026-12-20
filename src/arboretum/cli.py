@@ -51,17 +51,20 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("species")
     p.set_defaults(handler=cmd_notes)
 
-    p = sub.add_parser("render", help="render artwork (not implemented yet)")
+    p = sub.add_parser("render", help="render a wallpaper (PNG, or SVG with --svg)")
     p.add_argument("species")
     p.add_argument("--style", choices=("silhouette", "herbarium"), default="silhouette")
-    p.add_argument("--size", default="2560x1440", help="WIDTHxHEIGHT")
-    p.set_defaults(handler=not_implemented)
+    p.add_argument("--size", default="3840x2160", type=parse_size, help="WIDTHxHEIGHT (default 3840x2160)")
+    p.add_argument("--svg", action="store_true", help="write the composed SVG instead of a PNG")
+    p.add_argument("-o", "--output", type=Path, help="output file (default: dist/<id>/<id>-<style>-<size>.png)")
+    p.set_defaults(handler=cmd_render)
 
-    p = sub.add_parser("build", help="build a target package (not implemented yet)")
-    p.add_argument("species", nargs="?")
+    p = sub.add_parser("build", help="build an installable theme package in dist/")
+    p.add_argument("species", nargs="*", help="species ids (default with --all: every species)")
     p.add_argument("--all", action="store_true")
     p.add_argument("--target", choices=("omarchy", "cosmic"), required=True)
-    p.set_defaults(handler=not_implemented)
+    p.add_argument("-o", "--output", type=Path, default=Path("dist"), help="output root (default: dist)")
+    p.set_defaults(handler=cmd_build)
 
     p = sub.add_parser("preview", help="palette and wallpaper contact sheet (not implemented yet)")
     p.add_argument("species")
@@ -124,6 +127,76 @@ def cmd_notes(args: argparse.Namespace) -> int:
         return EXIT_INVALID
     print(natural_history(report.species), end="")
     return EXIT_OK
+
+
+def parse_size(value: str) -> tuple[int, int]:
+    try:
+        w, h = (int(v) for v in value.lower().split("x"))
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"size must look like 3840x2160, not {value!r}") from None
+    if not (16 <= w <= 16384 and 16 <= h <= 16384):
+        raise argparse.ArgumentTypeError("each dimension must be between 16 and 16384")
+    return w, h
+
+
+def load_species(args: argparse.Namespace, sid: str, *, release: bool = False):
+    d = args.species_dir / sid
+    if not d.is_dir():
+        print(f"error: no species directory {d}/", file=sys.stderr)
+        return None
+    report = validate_species(d, release=release)
+    if report.species is None:
+        print_report(report)
+    return report.species
+
+
+def cmd_render(args: argparse.Namespace) -> int:
+    from .artwork.compose import compose
+    from .artwork.rasterize import RasterizerMissing, rasterize
+
+    species = load_species(args, args.species)
+    if species is None:
+        return EXIT_INVALID
+    w, h = args.size
+    svg = compose(species, args.style, w, h)
+    ext = "svg" if args.svg else "png"
+    out = args.output or Path("dist") / species.id / f"{species.id}-{args.style}-{w}x{h}.{ext}"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    if args.svg:
+        out.write_text(svg, encoding="utf-8")
+    else:
+        try:
+            rasterize(svg, out, w, h)
+        except RasterizerMissing as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return EXIT_USAGE
+    print(out)
+    return EXIT_OK
+
+
+def cmd_build(args: argparse.Namespace) -> int:
+    if args.target != "omarchy":
+        print(f"arboretum build: target {args.target!r} is not implemented yet", file=sys.stderr)
+        return EXIT_USAGE
+    from .artwork.rasterize import RasterizerMissing
+    from .targets import omarchy
+
+    ids = args.species or ([d.name for d in discover(args.species_dir)] if args.all else [])
+    if not ids:
+        print("arboretum build: name a species or pass --all", file=sys.stderr)
+        return EXIT_USAGE
+    status = EXIT_OK
+    for sid in ids:
+        species = load_species(args, sid, release=True)
+        if species is None:
+            status = EXIT_INVALID
+            continue
+        try:
+            print(omarchy.build(species, args.output))
+        except (RasterizerMissing, FileExistsError) as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return EXIT_USAGE
+    return status
 
 
 def not_implemented(args: argparse.Namespace) -> int:

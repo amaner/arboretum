@@ -409,7 +409,7 @@ No schedule is imposed: this is a personal open-source project. Each milestone s
 - [x] Collect candidate source images with licenses and checksums (`species/quenoa/sources.toml`).
 - [x] Use it for a normal coding session and refine contrast and colors (2026-12-19, Omarchy 4.6.1: VS Code, terminal, Chromium, system monitor and others look good; no palette changes needed. Interim photo background to be replaced by Arboretum artwork).
 - [x] Draw the first herbarium plate (`species/quenoa/art/herbarium.py`, CC0). The composer template is still to come.
-- [ ] Extract reusable code only after the manual reference theme works.
+- [x] Extract reusable code only after the manual reference theme works: `arboretum build quenoa --target omarchy` reproduces the hand-built theme (identical `colors.toml`, matching wallpapers).
 
 ## 15. Licensing and community
 

@@ -19,7 +19,7 @@ silhouette = "assets/silhouette.svg"
 specimen = "assets/specimen.svg"
 
 [composition]
-subject_scale = 0.65
+subject_scale = 0.82
 anchor = "left"
 texture_intensity = 0.0
 
