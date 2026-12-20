@@ -25,11 +25,12 @@ file = "assets/specimen.svg"
 creator = "Arboretum contributors"
 source_url = "species/quenoa/art/herbarium.py"
 license = "CC0-1.0"
-sha256 = "73a321e81aeb479a4216fd30f2ae35ac64f5006183f38cce9118310200cf36cc"
+sha256 = "a409da4b372e43a256e8fa497110fb05c7b6ffd7231e863140b2b17eb130fb44"
 method = "original vector illustration in engraving style, procedurally drawn by a hand-written deterministic script; reuses the silhouette's tree"
 modifications = []
 ai_assistance = "Script written by Claude Opus 5.5 (Anthropic, model claude-opus-5-5) with the project owner, 2026-12-19. No image generation; no source image traced."
 references = [
   "reference/style-herbarium.png: plate layout and engraving style only; its flowers and leaflets are not Polylepis and were not used",
-  "Detail studies follow genus-level Polylepis traits (trifoliolate leaves, stipular sheaths, petal-less wind-pollinated flowers in hanging racemes, peeling bark); verify against botanical sources before release",
+  "Detail studies (leaf, stipular sheaths, 1-2-flowered pendant inflorescences, flower with 4 sepals, 9-13 stamens and hair-tufted orbicular anthers, fimbriate style, turbinate spiny fruit) follow the species description in Boza Espinoza & Kessler (2022), PhytoKeys 203, treatment 44; the peeling bark follows the Commons photographs in sources.toml",
+  "Caption and treeline elevation are read from species.toml facts (same source)",
 ]

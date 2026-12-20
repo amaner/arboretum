@@ -10,6 +10,7 @@ import sys
 from pathlib import Path
 
 from . import __version__
+from .notes import natural_history
 from .validate import Report, discover, validate_all, validate_species
 
 EXIT_OK = 0
@@ -45,6 +46,10 @@ def build_parser() -> argparse.ArgumentParser:
         help="treat missing assets and placeholder provenance as errors",
     )
     p.set_defaults(handler=cmd_validate)
+
+    p = sub.add_parser("notes", help="print a species' natural-history note (Markdown)")
+    p.add_argument("species")
+    p.set_defaults(handler=cmd_notes)
 
     p = sub.add_parser("render", help="render artwork (not implemented yet)")
     p.add_argument("species")
@@ -106,6 +111,19 @@ def print_report(report: Report) -> None:
     print(f"{report.species_id}: {status} ({counts})")
     for issue in report.errors + report.warnings:
         print(f"  {issue}")
+
+
+def cmd_notes(args: argparse.Namespace) -> int:
+    d = args.species_dir / args.species
+    if not d.is_dir():
+        print(f"error: no species directory {d}/", file=sys.stderr)
+        return EXIT_USAGE
+    report = validate_species(d)
+    if report.species is None:
+        print_report(report)
+        return EXIT_INVALID
+    print(natural_history(report.species), end="")
+    return EXIT_OK
 
 
 def not_implemented(args: argparse.Namespace) -> int:

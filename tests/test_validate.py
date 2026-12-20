@@ -117,3 +117,31 @@ def test_duplicate_ids_across_species(species_copy):
     reports = {r.species_id: r for r in validate_all(species_copy.parent)}
     assert reports["quenoa"].ok
     assert not reports["quenoa-2"].ok
+
+
+def test_quenoa_facts_and_references_load():
+    s = validate_species(SPECIES_ROOT / "quenoa").species
+    assert s.elevation_m == (3400, 5013)
+    assert s.authority == "Phil."
+    assert s.facts and all(f.verified and f.source == "boza-kessler-2022" for f in s.facts)
+    assert s.facts[0].plate == "3 400 – 5 013 m"
+    assert s.references[0].url.startswith("https://doi.org/")
+
+
+def test_fact_needs_a_known_source(species_copy):
+    write(species_copy / "species.toml", 'source = "boza-kessler-2022"', 'source = "hearsay"')
+    report = validate_species(species_copy)
+    assert any("does not match any [[reference]] id" in m for m in messages(report))
+
+
+def test_unverified_fact_fails_release_only(species_copy):
+    write(species_copy / "species.toml", 'source = "boza-kessler-2022"\nverified = true', 'source = "boza-kessler-2022"\nverified = false')
+    assert validate_species(species_copy).ok
+    report = validate_species(species_copy, release=True)
+    assert any("not verified against its source" in m for m in messages(report))
+
+
+def test_elevation_bounds(species_copy):
+    write(species_copy / "species.toml", "elevation_m = [3400, 5013]", "elevation_m = [5013, 3400]")
+    report = validate_species(species_copy)
+    assert any("elevation_m must be" in m for m in messages(report))

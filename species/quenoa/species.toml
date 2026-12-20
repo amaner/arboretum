@@ -4,8 +4,8 @@ name = "Queñoa"
 scientific_name = "Polylepis tarapacana"
 family = "Rosaceae"
 region = "Andean Altiplano"
-# Taxonomy, family and region still need checking against botanical sources
-# before publication (project plan, section 3).
+authority = "Phil."
+elevation_m = [3400, 5013]
 
 [morphology]
 growth_form = "irregular spreading"
@@ -22,3 +22,28 @@ specimen = "assets/specimen.svg"
 subject_scale = 0.65
 anchor = "left"
 texture_intensity = 0.0
+
+# Facts shown in the theme README and, where `plate` is set, engraved on the
+# herbarium plate. Every fact needs a source; release requires verified = true.
+
+[[fact]]
+text = "Grows higher than almost any other tree: from 3,400 m to just over 5,000 m on the volcanoes of the western Andes. It has long been considered the highest-growing tree species in the Western Hemisphere. Older records of 5,200 m have never been confirmed."
+plate = "3 400 – 5 013 m"
+source = "boza-kessler-2022"
+verified = true
+
+[[fact]]
+text = "Rarely taller than 5 m. Near its upper limit it grows slowly and stays small: at 4,820 m in Oruro, Bolivia, the largest trees measured reached only 3.3 m."
+source = "boza-kessler-2022"
+verified = true
+
+[[fact]]
+text = "Its small leaves have just three leaflets, with a dense layer of short yellowish hairs underneath. The flowers have no petals: they hang in ones or twos and are pollinated by wind."
+source = "boza-kessler-2022"
+verified = true
+
+[[reference]]
+id = "boza-kessler-2022"
+citation = "Boza Espinoza, T. E. & Kessler, M. (2022). A monograph of the genus Polylepis (Rosaceae). PhytoKeys 203: 1-274."
+url = "https://doi.org/10.3897/phytokeys.203.83529"
+checked = "2026-12-19: species treatment no. 44 read for these facts"

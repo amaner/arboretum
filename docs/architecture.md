@@ -26,7 +26,7 @@ Each `species/<id>/` holds:
 
 | File | Purpose |
 |---|---|
-| `species.toml` | Names, taxonomy, morphology notes, asset paths, composition parameters |
+| `species.toml` | Names, taxonomy, elevation, morphology notes, asset paths, composition parameters, sourced facts and references |
 | `palette.toml` | Semantic roles and ANSI colors; `[dark]` required, `[light]` optional |
 | `provenance.toml` | One `[[asset]]` entry per artwork file: creator, source, license, checksum |
 | `assets/` | Canonical SVG silhouettes and specimen artwork |
@@ -45,5 +45,5 @@ Each `species/<id>/` holds:
 
 ## Status
 
-Implemented: data model, validation, `list` and `validate` commands.
+Implemented: data model, validation, the `list`, `validate` and `notes` commands.
 Stubs: renderer, `render`, `build`, `preview`, and both target adapters.

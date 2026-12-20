@@ -18,3 +18,11 @@ def test_validate_exit_codes(capsys):
 def test_unimplemented_commands_fail(capsys):
     assert main(["render", "quenoa"]) == 2
     assert "not implemented" in capsys.readouterr().err
+
+
+def test_notes(capsys):
+    assert main(["--species-dir", str(SPECIES_ROOT), "notes", "quenoa"]) == 0
+    out = capsys.readouterr().out
+    assert out.startswith("# Queñoa\n")
+    assert "3,400–5,013 m" in out
+    assert "## Sources" in out and "doi.org/10.3897/phytokeys.203.83529" in out

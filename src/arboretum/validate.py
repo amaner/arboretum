@@ -18,7 +18,7 @@ import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .models import Composition, PaletteVariant, Species
+from .models import Composition, Fact, PaletteVariant, Reference, Species
 from .palette import (
     ANSI_LENGTH,
     REQUIRED_ROLES,
@@ -36,6 +36,8 @@ ANCHORS = ("center", "left", "right", "bottom")
 PLACEHOLDER = "TBD"
 REQUIRED_TEXT_FIELDS = ("id", "name", "scientific_name", "family", "region")
 PROVENANCE_FIELDS = ("file", "creator", "source_url", "license", "sha256", "method")
+FACT_MAX_CHARS = 320
+PLATE_MAX_CHARS = 40
 
 # Crude SVG safety screen; full sanitization happens at acquisition time.
 SVG_SCRIPT = re.compile(r"<\s*script\b|\bon[a-z]+\s*=", re.IGNORECASE)
@@ -201,10 +203,94 @@ class _Validator:
 
         fields["assets"] = self.check_assets(data.get("assets", {}))
         fields["composition"] = self.check_composition(data.get("composition", {}))
+        required = len(fields)
 
-        if len(fields) < len(REQUIRED_TEXT_FIELDS) + 3 or not self.report.ok:
+        authority = data.get("authority", "")
+        if not isinstance(authority, str):
+            self.error(f, "authority must be a string")
+        else:
+            fields["authority"] = authority
+        fields["elevation_m"] = self.check_elevation(data.get("elevation_m"))
+        fields["references"] = self.check_references(data.get("reference", []))
+        fields["facts"] = self.check_facts(data.get("fact", []), {r.id for r in fields["references"]})
+
+        if required < len(REQUIRED_TEXT_FIELDS) + 3 or not self.report.ok:
             return None
         return fields
+
+    def check_elevation(self, value: object) -> tuple[int, int] | None:
+        if value is None:
+            return None
+        ok = (
+            isinstance(value, list)
+            and len(value) == 2
+            and all(isinstance(v, int) and not isinstance(v, bool) for v in value)
+            and 0 <= value[0] <= value[1] <= 9000
+        )
+        if not ok:
+            self.error("species.toml", f"elevation_m must be [min, max] whole metres within 0-9000, found {value!r}")
+            return None
+        return (value[0], value[1])
+
+    def check_references(self, refs: object) -> tuple[Reference, ...]:
+        f = "species.toml"
+        if not isinstance(refs, list):
+            self.error(f, "[[reference]] entries must be an array of tables")
+            return ()
+        out: list[Reference] = []
+        seen: set[str] = set()
+        for n, r in enumerate(refs, 1):
+            label = f"[[reference]] #{n}"
+            if not isinstance(r, dict):
+                self.error(f, f"{label} must be a table")
+                continue
+            rid, citation, url = r.get("id"), r.get("citation"), r.get("url", "")
+            if not isinstance(rid, str) or not SLUG.match(rid):
+                self.error(f, f"{label} id must be a lowercase slug, found {rid!r}")
+                continue
+            if rid in seen:
+                self.error(f, f"{label} id {rid!r} is used twice")
+            seen.add(rid)
+            if not isinstance(citation, str) or not citation.strip():
+                self.error(f, f"{label} ({rid}) needs a citation")
+                continue
+            if not isinstance(url, str):
+                self.error(f, f"{label} ({rid}) url must be a string")
+                url = ""
+            out.append(Reference(rid, citation, url))
+        return tuple(out)
+
+    def check_facts(self, facts: object, reference_ids: set[str]) -> tuple[Fact, ...]:
+        f = "species.toml"
+        if not isinstance(facts, list):
+            self.error(f, "[[fact]] entries must be an array of tables")
+            return ()
+        out: list[Fact] = []
+        for n, fact in enumerate(facts, 1):
+            label = f"[[fact]] #{n}"
+            if not isinstance(fact, dict):
+                self.error(f, f"{label} must be a table")
+                continue
+            text, source = fact.get("text"), fact.get("source")
+            verified, plate = fact.get("verified", False), fact.get("plate", "")
+            if not isinstance(text, str) or not text.strip():
+                self.error(f, f"{label} needs text")
+                continue
+            if len(text) > FACT_MAX_CHARS:
+                self.warn(f, f"{label} is {len(text)} characters; keep facts under {FACT_MAX_CHARS}")
+            if not isinstance(source, str) or source not in reference_ids:
+                self.error(f, f"{label} source {source!r} does not match any [[reference]] id")
+                continue
+            if not isinstance(verified, bool):
+                self.error(f, f"{label} verified must be true or false")
+                continue
+            if not verified:
+                self.release_issue(f, f"{label} is not verified against its source yet")
+            if not isinstance(plate, str) or len(plate) > PLATE_MAX_CHARS:
+                self.error(f, f"{label} plate must be a string of at most {PLATE_MAX_CHARS} characters")
+                continue
+            out.append(Fact(text, source, verified, plate))
+        return tuple(out)
 
     def check_assets(self, assets: object) -> dict[str, Path]:
         f = "species.toml"

@@ -21,6 +21,21 @@ class Composition:
 
 
 @dataclass(frozen=True)
+class Reference:
+    id: str
+    citation: str
+    url: str = ""
+
+
+@dataclass(frozen=True)
+class Fact:
+    text: str
+    source: str  # a Reference id
+    verified: bool
+    plate: str = ""  # short form engraved on the herbarium plate, if any
+
+
+@dataclass(frozen=True)
 class Species:
     id: str
     name: str
@@ -32,6 +47,10 @@ class Species:
     assets: dict[str, Path] = field(default_factory=dict)
     composition: Composition = field(default_factory=Composition)
     palettes: dict[str, PaletteVariant] = field(default_factory=dict)
+    authority: str = ""
+    elevation_m: tuple[int, int] | None = None
+    facts: tuple[Fact, ...] = ()
+    references: tuple[Reference, ...] = ()
 
     @property
     def dark(self) -> PaletteVariant:

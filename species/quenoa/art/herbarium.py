@@ -294,10 +294,12 @@ def sheathed_twig(rng: random.Random, ctrl: list[Point], w0: float, w1: float, s
 
 
 def flower(rng: random.Random, c: Point, size: float, angle: float) -> list[str]:
-    """Petal-less flower: sepals, many stamens with anthers, fringed stigma."""
+    """Petal-less flower: four hairy sepals, 9-13 stamens with round anthers
+    tufted with hairs, and a fringed style."""
     a0 = math.radians(angle)
     out = []
     segs: list[list[Point]] = []
+    hairs: list[list[Point]] = []
     for k in range(4):
         a = a0 + math.tau * k / 4 + 0.3
         tip = (c[0] + math.cos(a) * size * 0.55, c[1] + math.sin(a) * size * 0.55)
@@ -305,18 +307,30 @@ def flower(rng: random.Random, c: Point, size: float, angle: float) -> list[str]
         side2 = (math.cos(a - 1.3) * size * 0.2, math.sin(a - 1.3) * size * 0.2)
         mid = (c[0] + math.cos(a) * size * 0.28, c[1] + math.sin(a) * size * 0.28)
         out.append(path(catmull_rom([c, (mid[0] + side[0], mid[1] + side[1]), tip, (mid[0] + side2[0], mid[1] + side2[1])], closed=True), cls="paper", sw=0.6))
+        # Villous outer surface: short hairs off the sepal edge.
+        for m in range(5):
+            t = 0.35 + m * 0.13
+            for sgn, sd in ((1, side), (-1, side2)):
+                base = (c[0] + math.cos(a) * size * 0.55 * t + sd[0] * (1 - t) * 1.1, c[1] + math.sin(a) * size * 0.55 * t + sd[1] * (1 - t) * 1.1)
+                hairs.append([base, (base[0] + sd[0] * 0.18, base[1] + sd[1] * 0.18)])
     anthers = []
-    for k in range(rng.randint(10, 14)):
+    for k in range(rng.randint(9, 13)):
         a = a0 + rng.uniform(-1.9, 1.9)
         ln = size * rng.uniform(0.7, 1.05)
         end = (c[0] + math.cos(a) * ln, c[1] + math.sin(a) * ln)
         bend = (c[0] + math.cos(a + 0.15) * ln * 0.5, c[1] + math.sin(a + 0.15) * ln * 0.5)
         segs.append([c, bend, end])
-        anthers.append(end)
+        anthers.append((end, a))
     out.append(lines(segs, 0.45))
-    for x, y in anthers:
-        r = size * 0.07
-        out.append(f'<ellipse class="paper" cx="{fmt(x)}" cy="{fmt(y)}" rx="{fmt(r)}" ry="{fmt(r * 1.5)}" stroke="currentColor" stroke-width="0.5"/>')
+    for (x, y), a in anthers:
+        r = size * 0.075
+        out.append(f'<circle class="paper" cx="{fmt(x)}" cy="{fmt(y)}" r="{fmt(r)}" stroke="currentColor" stroke-width="0.5"/>')
+        # A tuft of straight hairs on the anther's outer half.
+        for m in range(-2, 3):
+            aa = a + m * 0.32
+            b = (x + math.cos(aa) * r, y + math.sin(aa) * r)
+            hairs.append([b, (b[0] + math.cos(aa) * r * 1.1, b[1] + math.sin(aa) * r * 1.1)])
+    out.append(lines(hairs, 0.35))
     # Fringed stigma on a short style.
     st = (c[0] + math.cos(a0 - math.pi / 2) * size * 0.35, c[1] + math.sin(a0 - math.pi / 2) * size * 0.35)
     fringe = [[c, st]]
@@ -327,22 +341,139 @@ def flower(rng: random.Random, c: Point, size: float, angle: float) -> list[str]
     return out
 
 
-def raceme(rng: random.Random, start: Point, length: float, flowers: int, fsize: float, sway: float = 0.35) -> list[str]:
-    """Hanging raceme: a drooping axis with short-stalked flowers."""
-    pts = []
-    for k in range(12):
-        t = k / 11
-        pts.append((start[0] + math.sin(t * sway * math.pi) * length * 0.25, start[1] + t * length))
-    out = [lines([sample_curve(pts, 3)], 0.9)]
+def inflorescence(rng: random.Random, start: Point, length: float, flowers: int, fsize: float, lean: float) -> list[str]:
+    """Short pendant inflorescence bearing one or two flowers, each above a narrow bract."""
+    pts = [(start[0] + math.sin(t * 1.2) * lean * length * 0.3, start[1] + t * length) for t in [k / 6 for k in range(7)]]
+    out = [lines([sample_curve(pts, 3)], 0.8)]
     for k in range(flowers):
-        t = 0.18 + 0.8 * k / max(flowers - 1, 1)
-        i = int(t * (len(pts) - 1))
-        p = pts[i]
-        side = -1 if k % 2 else 1
-        fc = (p[0] + side * fsize * 0.7, p[1] + fsize * 0.35)
-        out.append(lines([[p, fc]], 0.6))
-        out += flower(rng, fc, fsize, 90 + side * 20)
+        p = pts[-1] if k == 0 else pts[3]
+        side = 1 if k == 0 else -1
+        fc = (p[0] + side * fsize * 0.15 * k, p[1] + fsize * 0.35)
+        bract = [(p[0] - fsize * 0.08, p[1] - fsize * 0.05), (p[0] + side * fsize * 0.45, p[1] - fsize * 0.5), (p[0] + fsize * 0.08, p[1])]
+        out.append(path(catmull_rom(bract, closed=True), cls="paper", sw=0.5))
+        out += flower(rng, fc, fsize, 90 + side * 15)
     return out
+
+
+def fruit(rng: random.Random, c: Point, size: float) -> list[str]:
+    """Turbinate fruit with irregular flattened ridges bearing spines, densely hairy."""
+    top, base = c[1] - size * 0.45, c[1] + size * 0.55
+    half = size * 0.32
+
+    def edge(side: int) -> list[Point]:
+        return [(c[0] + side * half * (1 - t) ** 0.7 * (1 + rng.uniform(-0.04, 0.04)), top + (base - top) * t) for t in [k / 10 for k in range(11)]]
+
+    body = edge(-1) + edge(1)[::-1]
+    crown = [(c[0] + half * math.cos(a) * 1.0, top + half * 0.28 * math.sin(a)) for a in [m * math.pi / 8 for m in range(9)]]
+    out = [path(catmull_rom(body, closed=True), cls="paper", sw=0.8)]
+    out.append(lines([crown], 0.6))
+    segs: list[list[Point]] = []
+    spines: list[list[Point]] = []
+    # Ridges: two on the flanks, one or two across the face.
+    for side in (-1, 1):
+        wing = edge(side)
+        flange = [(x + side * size * 0.08 * (1 - i / 10) * (1 + rng.uniform(-0.3, 0.3)), y) for i, (x, y) in enumerate(wing)]
+        segs.append(flange)
+        for i in range(0, 9):
+            x, y = flange[i]
+            ln = size * rng.uniform(0.07, 0.13)
+            spines.append([(x, y), (x + side * ln, y - ln * 0.35)])
+    for fx in (-0.25, 0.22):
+        ridge = [(c[0] + fx * half * (1 - t) ** 0.7 * 2.2 + rng.uniform(-0.8, 0.8), top + (base - top) * t) for t in [k / 10 for k in range(11)]]
+        segs.append(ridge)
+        for i in range(1, 9, 2):
+            x, y = ridge[i]
+            ln = size * rng.uniform(0.05, 0.09)
+            spines.append([(x, y), (x + ln * 0.6, y - ln)])
+    # Villous surface: fine stipple.
+    for _ in range(70):
+        t = rng.uniform(0.08, 0.9)
+        x = c[0] + rng.uniform(-1, 1) * half * (1 - t) ** 0.7 * 0.85
+        y = top + (base - top) * t
+        segs.append([(x, y), (x + 0.6, y + 0.4)])
+    out.append(lines(segs, 0.5))
+    out.append(lines(spines, 0.6))
+    return out
+
+
+def elevation_vignette(rng: random.Random, x0: float, base_y: float, width: float, height: float, treeline_m: int) -> list[str]:
+    """An engraved volcano with the treeline marked: queñoa scattered below it.
+
+    Proportions only, unlabelled apart from the treeline: the cone stands for a
+    western-Andean volcano rising from the Altiplano (about 4,200 m) to about
+    6,500 m.
+    """
+    plateau_m, peak_m = 4200, 6500
+    peak = (x0 + width * 0.47, base_y - height)
+
+    def y_at(m: float) -> float:
+        return base_y - height * (m - plateau_m) / (peak_m - plateau_m)
+
+    def flank(side: int, y: float) -> float:
+        t = (base_y - y) / height  # 0 at the base, 1 at the summit
+        # Concave flanks rising to a flat crater rim.
+        spread = (width * 0.43 if side < 0 else width * 0.49) * (1 - t) ** 1.45
+        return peak[0] + side * (spread + width * 0.05)
+
+    ys = [base_y - height * k / 24 for k in range(25)]
+    left = [(flank(-1, y), y) for y in ys]
+    right = [(flank(1, y), y) for y in ys[::-1]]
+    out = [path(catmull_rom(left + right, closed=True), cls="paper", sw=0.8)]
+    segs: list[list[Point]] = []
+    # Snowfield: dense horizontal strokes high on the cone, ragged lower edge.
+    snow_y = y_at(5700)
+    y = peak[1] + 2.5
+    while y < snow_y:
+        lx, rx = flank(-1, y), flank(1, y)
+        lower = snow_y + 4 * math.sin(y * 0.9)
+        if y < lower:
+            segs.append([(lx + 1.5, y), (rx - 1.5, y)])
+        y += 2.2
+    # Shade the right flank with descending strokes.
+    for k in range(14):
+        t = 0.08 + k * 0.06
+        yy = base_y - height * t
+        x = flank(1, yy)
+        segs.append([(x - 2, yy + 1), (x - width * 0.12 * (1 - t), yy + height * 0.08)])
+    # Plateau line.
+    segs.append([(x0 - 20, base_y), (x0 + width + 20, base_y)])
+    out.append(lines(segs, 0.45))
+    # Treeline: dashed, with its elevation.
+    ty = y_at(treeline_m)
+    dashes = []
+    x = flank(-1, ty) - 10
+    while x < flank(1, ty) + 34:
+        dashes.append([(x, ty), (x + 4, ty)])
+        x += 7
+    out.append(lines(dashes, 0.6))
+    # Tiny queñoa marks on the slopes below the treeline.
+    trees = []
+    for _ in range(14):
+        yy = rng.uniform(ty + 4, base_y - 2)
+        lx, rx = flank(-1, yy), flank(1, yy)
+        xx = rng.uniform(lx + 3, rx - 3)
+        trees.append([(xx, yy), (xx + 0.4, yy - 3.2)])
+        trees.append([(xx - 2.2, yy - 3.6), (xx + 2.6, yy - 3.8)])
+    out.append(lines(trees, 0.8))
+    return out, (flank(1, ty) + 38, ty)
+
+
+def text(x: float, y: float, content: str, size: float, *, italic: bool = False, anchor: str = "middle", spacing: float = 0) -> str:
+    from xml.sax.saxutils import escape
+
+    style = ' font-style="italic"' if italic else ""
+    ls = f' letter-spacing="{spacing}"' if spacing else ""
+    return (
+        f'<text x="{fmt(x)}" y="{fmt(y)}" font-family="EB Garamond, Noto Serif, Liberation Serif, serif" '
+        f'font-size="{size}"{style}{ls} text-anchor="{anchor}" fill="currentColor" stroke="none">{escape(content)}</text>'
+    )
+
+
+def species_data() -> dict:
+    import tomllib
+
+    with open(Path(__file__).resolve().parent.parent / "species.toml", "rb") as f:
+        return tomllib.load(f)
 
 
 def bark_curl(rng: random.Random, x0: float, y0: float, w: float, h: float) -> list[str]:
@@ -424,7 +555,7 @@ def draw() -> str:
 
     # Tree, contained in the left two thirds of the plate.
     x0, y0, x1, y1 = tree_bounds(build_tree(SEED)[0])
-    box = (50, 60, 1070, 870)
+    box = (50, 50, 1070, 815)
     scale = min((box[2] - box[0]) / (x1 - x0), (box[3] - box[1]) / (y1 - y0))
     tx = box[0] - x0 * scale + ((box[2] - box[0]) - (x1 - x0) * scale) / 2
     ty = box[3] - y1 * scale
@@ -439,8 +570,9 @@ def draw() -> str:
     tip = spine[-1]
     for i, ang in ((int(len(spine) * 0.5), -50), (int(len(spine) * 0.72), 115)):
         studies += study_leaf(rng, spine[i], ang, 38, petiole=22)
-    racx, racy = spine[int(len(spine) * 0.85)]
-    studies += raceme(rng, (racx + 6, racy + 8), 200, 7, 15)
+    for frac, ln, fl, lean in ((0.88, 70, 2, 0.6), (0.62, 52, 1, -0.4)):
+        px, py = spine[int(len(spine) * frac)]
+        studies += inflorescence(rng, (px + 4, py + 6), ln, fl, 17, lean)
     for k, ang in enumerate((-72, -30, 12, 52, 92)):
         studies += study_leaf(rng, tip, ang, 62 - abs(ang - 12) * 0.1, petiole=36 + k % 2 * 10)
 
@@ -454,6 +586,20 @@ def draw() -> str:
 
     # IV. Peeling bark.
     studies += bark_curl(rng, 1420, 430, 110, 390)
+
+    # V. Fruit, enlarged.
+    studies += fruit(rng, (1295, 790), 84)
+
+    # Caption and elevation, from species.toml.
+    sp = species_data()
+    plate_fact = next((f["plate"] for f in sp.get("fact", []) if f.get("plate")), "")
+    cx = (box[0] + box[2]) / 2 - 40
+    caption = [
+        text(cx, 850, sp["scientific_name"], 21, italic=True),
+        text(cx, 869, " · ".join(v for v in (sp.get("authority", ""), sp["family"].upper(), plate_fact) if v), 10.5, spacing=1.6),
+    ]
+    vignette, label_at = elevation_vignette(rng, 760, 815, 250, 120, sp["elevation_m"][1])
+    caption.append(text(label_at[0], label_at[1] + 3.5, f"{sp['elevation_m'][1]:,} m".replace(",", " "), 10, italic=True, anchor="start"))
 
     defs = [d for d in studies if d.startswith("<clipPath")]
     body = [s for s in studies if not s.startswith("<clipPath")]
@@ -474,7 +620,9 @@ def draw() -> str:
             *ground,
             *tree,
             "</g>",
+            *vignette,
             *body,
+            *caption,
             "</svg>",
             "",
         ]

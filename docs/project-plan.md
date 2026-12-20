@@ -204,6 +204,31 @@ normal = ["#38443C", "#C47165", "#89977F", "#C7AD70", "#7295AB", "#A48CA6", "#7C
 bright = ["#69786D", "#E49383", "#B1C39B", "#E3CA8C", "#9ABCD1", "#C6A9C8", "#A0CDC2", "#F4F2EB"]
 ```
 
+### Facts and natural history
+
+Each species carries a few short, sourced facts that convey what makes it remarkable, without cluttering the desktop:
+
+```toml
+[[fact]]
+text = "Grows higher than almost any other tree: from 3,400 m to just over 5,000 m ..."
+plate = "3 400 – 5 013 m"     # optional short form engraved on the herbarium plate
+source = "boza-kessler-2022"  # must match a [[reference]] id
+verified = true               # release requires every fact to be verified
+
+[[reference]]
+id = "boza-kessler-2022"
+citation = "Boza Espinoza, T. E. & Kessler, M. (2022). A monograph of the genus Polylepis (Rosaceae). PhytoKeys 203: 1-274."
+url = "https://doi.org/10.3897/phytokeys.203.83529"
+```
+
+Facts appear in exactly three places, all read from this one record:
+
+1. **The herbarium plate:** a caption with the binomial, authority, family and any `plate` text, plus a small engraved vignette when a species has a telling habitat fact (Queñoa: a volcano with its treeline at 5,013 m). The silhouette stays wordless.
+2. **Palette names:** each role's name reflects the species' landscape.
+3. **The theme README:** `arboretum notes <id>` prints a natural-history note with numbered sources, which the target build includes in each package.
+
+There are no runtime widgets, notifications or hooks: themes stay passive.
+
 Require unique ASCII slugs, valid hex colors, exactly eight colors per ANSI array, bounded composition parameters, and existing assets confined to the species directory. Allow optional light palettes and optional artwork details. Fail with actionable diagnostics when required inputs are missing. Keep scientific claims and references in metadata rather than hardcoding them into templates.
 
 ## 6. Artwork acquisition and provenance
