@@ -1,0 +1,55 @@
+# Queñoa (Polylepis tarapacana): Arboretum hand-built reference theme.
+# Works on Omarchy 3.3.0 - 4.6.1: semantic keys for 4.x, ANSI keys for 3.x.
+
+# Omarchy 4.x
+mode = "dark"
+accent = "#C17B50"            # Weathered Copper
+selection = "#38443C"         # Volcanic Ash
+muted = "#69786D"             # ANSI bright black
+background = "#202925"        # Volcanic Obsidian
+dark_background = "#181F1C"   # derived: background 25% toward black
+darker_background = "#101513" # derived: background 50% toward black
+lighter_background = "#29342E" # Basalt
+foreground = "#F4F2EB"        # Salt Flats
+dark_foreground = "#B2B8AA"   # Pumice
+light_foreground = "#D5D9CF"
+bright_foreground = "#F4F2EB"
+red = "#C47165"
+yellow = "#C7AD70"
+orange = "#C17B50"
+green = "#89977F"             # Queñoa Sage
+cyan = "#7CA9A0"
+blue = "#7295AB"
+magenta = "#A48CA6"
+brown = "#613E28"             # derived: orange 50% toward black
+bright_red = "#E49383"
+bright_yellow = "#E3CA8C"
+bright_green = "#B1C39B"
+bright_cyan = "#A0CDC2"
+bright_blue = "#9ABCD1"
+bright_magenta = "#C6A9C8"
+
+# Omarchy 3.3 - 3.8
+cursor = "#F4F2EB"
+selection_foreground = "#F4F2EB"
+selection_background = "#38443C"
+color0 = "#38443C"
+color1 = "#C47165"
+color2 = "#89977F"
+color3 = "#C7AD70"
+color4 = "#7295AB"
+color5 = "#A48CA6"
+color6 = "#7CA9A0"
+color7 = "#D5D9CF"
+color8 = "#69786D"
+color9 = "#E49383"
+color10 = "#B1C39B"
+color11 = "#E3CA8C"
+color12 = "#9ABCD1"
+color13 = "#C6A9C8"
+color14 = "#A0CDC2"
+color15 = "#F4F2EB"
+
+# Omarchy 3.3.x only
+active_border_color = "#C17B50"
+active_tab_background = "#C17B50"

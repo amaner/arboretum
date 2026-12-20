@@ -77,6 +77,37 @@ The Omarchy adapter writes one `colors.toml` that contains:
 Values must be quoted `#RRGGBB` strings. On 4.x, any key or value containing other
 characters is skipped with a warning.
 
+### Mapping Arboretum roles to Omarchy keys
+
+This mapping comes from the hand-built Queñoa reference theme
+(`tests/fixtures/omarchy/reference/quenoa/colors.toml`). The adapter must reproduce
+that file. Omarchy's `muted` is a dim grey (terminal bright black), not
+secondary text, so Arboretum's `muted` maps to `dark_foreground` instead.
+
+| Omarchy key | Source in `palette.toml` |
+|---|---|
+| `mode` | `dark` or `light` section name |
+| `accent`, `orange` | `accent` |
+| `selection`, `selection_background` | `selection` |
+| `background` | `background` |
+| `lighter_background` | `surface` |
+| `dark_background`, `darker_background` | `background` mixed 25% and 50% toward black |
+| `foreground`, `bright_foreground`, `cursor`, `selection_foreground` | `foreground` |
+| `dark_foreground` | `muted` |
+| `light_foreground` | ANSI normal 7 |
+| `muted` | ANSI bright 0 |
+| `red` … `magenta` | ANSI normal 1–6 |
+| `bright_red` … `bright_magenta` | ANSI bright 1–6 |
+| `brown` | `accent` mixed 50% toward black |
+| `color0`–`color7` | ANSI normal 0–7 |
+| `color8`–`color15` | ANSI bright 0–7 |
+| `active_border_color`, `active_tab_background` | `accent` |
+
+The derived shades use the same mixing as Omarchy's resolver when a key is missing,
+so writing them out changes nothing on 4.x but keeps every key explicit.
+`accent_bright`, `secondary`, `info`, `error`, `warning` and `success` have no
+Omarchy key. They stay available to other targets and future overrides.
+
 **Verification so far** (Queñoa palette, 2026-12-19):
 
 - v3.8.4: the template renderer ran on all 18 templates and filled every placeholder.

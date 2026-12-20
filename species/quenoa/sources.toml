@@ -1,0 +1,92 @@
+# Candidate source images, retrieved 2026-12-19 from Wikimedia Commons
+# (Category:Polylepis_tarapacana). Images are not committed; fetch by URL
+# and check sha256. `use` is the intended role, not a final decision.
+
+[[source]]
+title = "Botanische Jahrbücher für Systematik, Pflanzengeschichte und Pflanzengeographie (1910) (14576762357).jpg"
+page = "https://commons.wikimedia.org/wiki/File%3ABotanische_Jahrb%C3%BCcher_f%C3%BCr_Systematik%2C_Pflanzengeschichte_und_Pflanzengeographie_%281910%29_%2814576762357%29.jpg"
+url = "https://upload.wikimedia.org/wikipedia/commons/4/4f/Botanische_Jahrb%C3%BCcher_f%C3%BCr_Systematik%2C_Pflanzengeschichte_und_Pflanzengeographie_%281910%29_%2814576762357%29.jpg"
+creator = "Engler, Adolf, 1844-1930"
+license = "No restrictions"
+size = "2008x3428"
+sha256 = "dc9b1e1876be0a334ab9b7dfbeeb5539dd8673c48f39229d1aceb97576df7c77"
+use = "herbarium"
+note = "1910 photographic plate of a pressed specimen, Grosse phot., Engelmann, Leipzig. Public domain in the US; check German status (photographer's dates unknown) before release."
+
+[[source]]
+title = "Polylepis Tarapacana 1.jpg"
+page = "https://commons.wikimedia.org/wiki/File%3APolylepis_Tarapacana_1.jpg"
+url = "https://upload.wikimedia.org/wikipedia/commons/9/9c/Polylepis_Tarapacana_1.jpg"
+creator = "Rodrisan"
+license = "CC BY-SA 3.0"
+size = "1200x800"
+sha256 = "de2539599a328403ce15567b59331346e6d58eb8da9c218674abfaf44c28b724"
+use = "reference"
+note = "Tree with Sajama behind; too small for a wallpaper."
+
+[[source]]
+title = "Polylepis Tarapacana 2.jpg"
+page = "https://commons.wikimedia.org/wiki/File%3APolylepis_Tarapacana_2.jpg"
+url = "https://upload.wikimedia.org/wikipedia/commons/3/38/Polylepis_Tarapacana_2.jpg"
+creator = "Rodrisan"
+license = "CC BY-SA 3.0"
+size = "1200x800"
+sha256 = "03b2c43e4c697b9810fd1ac7101457312c22e5ba60f31cee2f823b0fa4e1c18f"
+use = "silhouette-reference"
+note = "Isolated tree with a clear outline; good tracing reference."
+
+[[source]]
+title = "Polylepis Tarapacana branch 1.jpg"
+page = "https://commons.wikimedia.org/wiki/File%3APolylepis_Tarapacana_branch_1.jpg"
+url = "https://upload.wikimedia.org/wikipedia/commons/e/e6/Polylepis_Tarapacana_branch_1.jpg"
+creator = "Rodrisan"
+license = "CC BY-SA 3.0"
+size = "1200x800"
+sha256 = "bdccd21c54ae1e42676f551b799bfd75619b5fe27d8b0f6230457058743b9b2d"
+use = "palette-reference"
+note = "Copper exfoliating bark and leaf clusters."
+
+[[source]]
+title = "Polylepis Tarapacana branch 2.jpg"
+page = "https://commons.wikimedia.org/wiki/File%3APolylepis_Tarapacana_branch_2.jpg"
+url = "https://upload.wikimedia.org/wikipedia/commons/7/7a/Polylepis_Tarapacana_branch_2.jpg"
+creator = "Rodrisan"
+license = "CC BY-SA 3.0"
+size = "1200x800"
+sha256 = "d6bee764b0793e196ce0fa1d488bcf87e5a1a413e1cd620eca60b2a0096d618d"
+use = "palette-reference"
+note = "Twisted, gnarled stems with exfoliating bark."
+
+[[source]]
+title = "Polylepis tarapacana on Azorella compacta (Sajama, Bolivie).jpg"
+page = "https://commons.wikimedia.org/wiki/File%3APolylepis_tarapacana_on_Azorella_compacta_%28Sajama%2C_Bolivie%29.jpg"
+url = "https://upload.wikimedia.org/wikipedia/commons/c/cd/Polylepis_tarapacana_on_Azorella_compacta_%28Sajama%2C_Bolivie%29.jpg"
+creator = "fabien_anthelme"
+license = "CC BY-SA 4.0"
+size = "2048x1536"
+sha256 = "6b79d4f243f80f9dc34cce81f0c62ca276e59bc871ef0fc9fea9484087bcbd21"
+use = "reference"
+note = "Young plant on Azorella compacta cushion."
+
+[[source]]
+title = "Polylepis tarapacana.jpg"
+page = "https://commons.wikimedia.org/wiki/File%3APolylepis_tarapacana.jpg"
+url = "https://upload.wikimedia.org/wikipedia/commons/b/bf/Polylepis_tarapacana.jpg"
+creator = "Pmelancon"
+license = "Public domain"
+size = "2304x1296"
+sha256 = "16ce5ffdea676fb6f73ac113ebe9d563da049dadbdade8eee678eb60feb6ffb7"
+use = "interim-background"
+note = "16:9; used as backgrounds/1 in the hand-built reference theme. Right-hand tree is a silhouette candidate."
+
+[[source]]
+title = "Queñua.jpg"
+page = "https://commons.wikimedia.org/wiki/File%3AQue%C3%B1ua.jpg"
+url = "https://upload.wikimedia.org/wikipedia/commons/4/41/Que%C3%B1ua.jpg"
+creator = "Rubí Y. Oliver Salazar"
+license = "CC BY-SA 4.0"
+size = "3264x2448"
+sha256 = "76d20017ff160e31f9fde80bef621ce8ec246b7906e18b7835dc3aa8ddf8fd4a"
+use = "interim-background"
+note = "Spreading low canopy; used as backgrounds/2 in the hand-built reference theme."
+
