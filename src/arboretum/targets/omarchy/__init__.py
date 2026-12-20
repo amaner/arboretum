@@ -34,9 +34,13 @@ def package_name(species: Species) -> str:
     return f"omarchy-{species.id}-theme"
 
 
-def colors(species: Species, mode: str = "dark") -> list[tuple[str, str, str]]:
+def colors(species: Species, mode: str | None = None) -> list[tuple[str, str, str]]:
     """(key, value, comment) rows for colors.toml, in file order."""
+    mode = mode or species.primary_mode
     p = species.palettes[mode]
+    # Darker panels: Omarchy's own fallback (25% / 50% toward black) suits dark
+    # themes; its stock light themes darken only slightly, about 5% / 10%.
+    shade = (25, 50) if mode == "dark" else (5, 10)
     r, n, b = p.roles, p.ansi_normal, p.ansi_bright
     name = lambda role: p.names.get(role, "")  # noqa: E731
     up = str.upper
@@ -47,8 +51,8 @@ def colors(species: Species, mode: str = "dark") -> list[tuple[str, str, str]]:
         ("selection", up(r["selection"]), name("selection")),
         ("muted", up(b[0]), "ANSI bright black"),
         ("background", up(r["background"]), name("background")),
-        ("dark_background", mix(r["background"], "#000000", 25), "derived: background 25% toward black"),
-        ("darker_background", mix(r["background"], "#000000", 50), "derived: background 50% toward black"),
+        ("dark_background", mix(r["background"], "#000000", shade[0]), f"derived: background {shade[0]}% toward black"),
+        ("darker_background", mix(r["background"], "#000000", shade[1]), f"derived: background {shade[1]}% toward black"),
         ("lighter_background", up(r["surface"]), name("surface")),
         ("foreground", up(r["foreground"]), name("foreground")),
         ("dark_foreground", up(r["muted"]), name("muted")),
@@ -83,7 +87,7 @@ def colors(species: Species, mode: str = "dark") -> list[tuple[str, str, str]]:
     return [("#", "Omarchy 4.x", "")] + semantic + [("#", "Omarchy 3.3 - 3.8", "")] + legacy + [("#", "Omarchy 3.3.x only", "")] + v33
 
 
-def colors_toml(species: Species, mode: str = "dark") -> str:
+def colors_toml(species: Species, mode: str | None = None) -> str:
     out = [
         f"# {species.name} ({species.scientific_name}): Arboretum theme.",
         f"# Works on Omarchy {SUPPORTED[0]} - {SUPPORTED[1]}: semantic keys for 4.x, ANSI keys for 3.x.",
@@ -100,7 +104,8 @@ def colors_toml(species: Species, mode: str = "dark") -> str:
     return "\n".join(out) + "\n"
 
 
-def readme(species: Species, mode: str = "dark") -> str:
+def readme(species: Species, mode: str | None = None) -> str:
+    mode = mode or species.primary_mode
     p = species.palettes[mode]
     lines = [natural_history(species).rstrip(), ""]
     lines += ["## Palette", "", "| Role | Name | Colour |", "|---|---|---|"]
@@ -108,6 +113,10 @@ def readme(species: Species, mode: str = "dark") -> str:
         lines.append(f"| {role} | {p.names.get(role, '')} | `{value.upper()}` |")
     if p.bark:
         lines += ["", "Bark colours in the artwork, freshest first: " + ", ".join(f"`{c.upper()}`" for c in p.bark) + "."]
+    if p.ink:
+        lines += ["", f"Artwork ink: `{p.ink.upper()}`, with `{p.roles['accent'].upper()}` (accent) for the flowers."]
+    if mode == "light":
+        lines += ["", "This is a light theme."]
     lines += [
         "",
         "## Install",
@@ -132,8 +141,9 @@ def readme(species: Species, mode: str = "dark") -> str:
     return "\n".join(lines)
 
 
-def build(species: Species, out_root: Path, mode: str = "dark") -> Path:
+def build(species: Species, out_root: Path, mode: str | None = None) -> Path:
     """Write the installable theme package and return its directory."""
+    mode = mode or species.primary_mode
     pkg = out_root / package_name(species)
     if pkg.exists():
         if not (pkg / "manifest.toml").is_file():

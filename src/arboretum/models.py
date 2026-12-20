@@ -13,6 +13,11 @@ class PaletteVariant:
     ansi_bright: tuple[str, ...]
     names: dict[str, str] = field(default_factory=dict)  # role -> evocative name
     bark: tuple[str, ...] = ()  # optional artwork colours for `.barkN` shapes ([<mode>.art] bark)
+    ink: str = ""  # optional artwork ink ([<mode>.art] ink); the accent when empty
+
+    @property
+    def art_ink(self) -> str:
+        return self.ink or self.roles["accent"]
 
 
 @dataclass(frozen=True)
@@ -54,6 +59,15 @@ class Species:
     elevation_m: tuple[int, int] | None = None
     facts: tuple[Fact, ...] = ()
     references: tuple[Reference, ...] = ()
+
+    @property
+    def primary_mode(self) -> str:
+        """The palette a theme is built from: dark when there is one, else light."""
+        return "dark" if "dark" in self.palettes else "light"
+
+    @property
+    def primary(self) -> PaletteVariant:
+        return self.palettes[self.primary_mode]
 
     @property
     def dark(self) -> PaletteVariant:

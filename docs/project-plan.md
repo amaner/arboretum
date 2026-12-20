@@ -87,7 +87,7 @@ These are starting values, not validated accessibility results. Keep copper for 
 - Silhouette: low, irregular, spreading canopy; twisted or multiple stems; asymmetrical branching; recognizable small foliage clusters. Avoid generic oak or acacia silhouettes.
 - Default: copper silhouette on obsidian, centered, no lettering.
 - Herbarium: monochromatic copper or pale ink engraving on obsidian; optional branch and bark detail studies; scientific name only after verification.
-- Light artwork: dark bark ink on parchment; separate light desktop palette to be designed later.
+- Light artwork: dark bark ink on parchment. Illawarra (Flame and Porcelain) is the first light theme: a species may have only a `[light]` palette, and its artwork ink is set by `[light.art] ink`.
 
 ## 4. Architecture
 

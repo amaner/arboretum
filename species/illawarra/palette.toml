@@ -1,0 +1,43 @@
+schema_version = 1
+
+# Flame and Porcelain: a scarlet engraving on warm, unbleached paper.
+# Arboretum's first light theme; Illawarra has no dark palette.
+[light]
+background = "#F3EDE3"
+surface = "#E8DFD2"
+selection = "#D8CBBE"
+foreground = "#302B29"
+muted = "#6E635B"
+accent = "#B9383E"
+accent_bright = "#D65B4F"
+secondary = "#56734F"
+info = "#496D82"
+error = "#8F2933"
+warning = "#8F6218"
+success = "#56734F"
+
+# Names given to each role: they tell the species' landscape.
+[light.names]
+background = "Botanical Porcelain"
+surface = "Aged Paper"
+selection = "Sandstone"
+foreground = "Seedpod Ink"
+muted = "Weathered Timber"
+accent = "Flame Red"
+accent_bright = "Vermilion"
+secondary = "Kurrajong Leaf"
+info = "Coastal Slate"
+error = "Dried Crimson"
+warning = "Seed Gold"
+
+# Omarchy 4.x replaces ANSI 0 with background and ANSI 7 with foreground;
+# the values here apply on Omarchy 3.x and other targets. In a light theme
+# "white" is the dim text colour and "bright white" the strongest.
+[light.ansi]
+normal = ["#302B29", "#B9383E", "#56734F", "#8F6218", "#496D82", "#8A4C7A", "#3F7772", "#6E635B"]
+bright = ["#8C8178", "#D65B4F", "#6A8A62", "#A2762A", "#5F88A0", "#A8669A", "#4A8B84", "#302B29"]
+
+# Artwork: trunk, branches and plate linework in a warm sepia ink; flowers,
+# buds and fallen blossoms (shapes of class `accent`) in Flame Red.
+[light.art]
+ink = "#5A4A42"

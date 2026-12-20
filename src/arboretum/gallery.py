@@ -41,9 +41,9 @@ def palette_path(species: Species) -> Path:
     return GALLERY_DIR / f"{species.id}-palette.svg"
 
 
-def palette_svg(species: Species, mode: str = "dark") -> str:
+def palette_svg(species: Species, mode: str | None = None) -> str:
     """Swatch card: each role as a chip on the theme's background, with its name and hex."""
-    p = species.palettes[mode]
+    p = species.palettes[mode or species.primary_mode]
     roles = [r for r in SWATCH_ROLES if r in p.roles]
     bg, fg, muted = p.roles["background"], p.roles["foreground"], p.roles["muted"]
     chip, gap, pad = 72, 12, 24
@@ -101,6 +101,8 @@ def species_section(species: Species) -> str:
     if species.elevation_m:
         lo, hi = species.elevation_m
         details.append(f"{lo:,}–{hi:,} m")
+    if species.primary_mode == "light":
+        details.append("light theme")
     lines = [
         f"### {species.name} · *{species.scientific_name}*",
         "",

@@ -172,3 +172,26 @@ def test_deglupta_is_release_ready():
     assert s.authority == "Blume"
     assert s.elevation_m == (0, 1800)
     assert s.dark.bark[0] == "#A9D6BA"
+
+
+def test_illawarra_is_a_light_only_theme():
+    report = validate_species(SPECIES_ROOT / "illawarra", release=True)
+    assert report.ok and not report.warnings, report.format()
+    s = report.species
+    assert s.authority == "(A.Cunn. ex G.Don) F.Muell."
+    assert set(s.palettes) == {"light"} and s.primary_mode == "light"
+    assert s.primary.ink == "#5A4A42" and s.primary.art_ink == "#5A4A42"
+
+
+def test_a_palette_needs_dark_or_light(species_copy):
+    toml = species_copy / "palette.toml"
+    toml.write_text("schema_version = 1\n")
+    report = validate_species(species_copy)
+    assert any("a [dark] or [light] palette is required" in str(e) for e in report.errors)
+
+
+def test_art_ink_must_be_a_colour(species_copy):
+    toml = species_copy / "palette.toml"
+    toml.write_text(toml.read_text() + '\n[dark.art]\nink = "sepia"\n')
+    report = validate_species(species_copy)
+    assert any("ink = 'sepia' is not a #RRGGBB color" in str(e) for e in report.errors)

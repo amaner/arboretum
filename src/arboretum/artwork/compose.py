@@ -1,8 +1,10 @@
 """Compose wallpaper SVGs from species assets.
 
-Assets use semantic colours: ink is `currentColor`, background-coloured
-shapes use the class `paper`, and polychrome shapes use `bark0`, `bark1`, ...
-filled from the palette's optional `[<mode>.art] bark` list
+Assets use semantic colours: ink is `currentColor` (the palette's
+`[<mode>.art] ink`, or its accent), background-coloured shapes use the class
+`paper`, shapes in the accent use `accent` (fill) or `accent-line` (stroke),
+and polychrome shapes use `bark0`, `bark1`, ... filled from the palette's
+optional `[<mode>.art] bark` list
 (docs/artwork-policy.md). Composition resolves
 both from the species palette and places the asset on the canvas without
 stretching it.
@@ -29,16 +31,18 @@ _ROOT = re.compile(r"<svg\b[^>]*>")
 _VIEWBOX = re.compile(r'viewBox="([^"]+)"')
 _PAPER_RULE = re.compile(r"\.paper\{fill:[^}]*\}")
 _BARK_RULE = re.compile(r"\.bark(\d+)\{fill:[^}]*\}")
+_ACCENT_RULE = re.compile(r"\.accent\{fill:[^}]*\}")
+_ACCENT_LINE_RULE = re.compile(r"\.accent-line\{stroke:[^}]*\}")
 
 
-def compose(species: Species, style: str, width: int, height: int, mode: str = "dark") -> str:
+def compose(species: Species, style: str, width: int, height: int, mode: str | None = None) -> str:
     """Return a standalone wallpaper SVG of exactly width x height."""
     if style not in STYLES:
         raise ValueError(f"unknown style {style!r}; expected one of {', '.join(STYLES)}")
     if width <= 0 or height <= 0:
         raise ValueError("width and height must be positive")
-    palette = species.palettes[mode]
-    ink, paper = palette.roles["accent"], palette.roles["background"]
+    palette = species.palettes[mode or species.primary_mode]
+    ink, paper = palette.art_ink, palette.roles["background"]
 
     src = species.assets[STYLES[style]].read_text(encoding="utf-8")
     root = _ROOT.search(src)
@@ -48,6 +52,8 @@ def compose(species: Species, style: str, width: int, height: int, mode: str = "
     vb = [float(v) for v in vb_match.group(1).replace(",", " ").split()]
     body = src[root.end() : src.rindex("</svg>")]
     body = _PAPER_RULE.sub(f".paper{{fill:{paper}}}", body)
+    body = _ACCENT_RULE.sub(f".accent{{fill:{palette.roles['accent']}}}", body)
+    body = _ACCENT_LINE_RULE.sub(f".accent-line{{stroke:{palette.roles['accent']}}}", body)
     if palette.bark:
         # Polychrome artwork: shapes of class barkN take the palette's Nth bark colour.
         body = _BARK_RULE.sub(lambda m: f".bark{m.group(1)}{{fill:{palette.bark[int(m.group(1)) % len(palette.bark)]}}}", body)

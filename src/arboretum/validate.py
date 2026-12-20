@@ -352,11 +352,11 @@ class _Validator:
         f = "palette.toml"
         if not self.check_schema_version(f, data):
             return None
-        if "dark" not in data:
-            self.error(f, "a [dark] palette is required")
+        if "dark" not in data and "light" not in data:
+            self.error(f, "a [dark] or [light] palette is required")
         unknown = set(data) - {"schema_version", "dark", "light"}
         for key in sorted(unknown):
-            self.error(f, f"unknown section [{key}]; expected [dark] and optionally [light]")
+            self.error(f, f"unknown section [{key}]; expected [dark], [light] or both")
 
         variants: dict[str, PaletteVariant] = {}
         for mode in ("dark", "light"):
@@ -366,7 +366,7 @@ class _Validator:
             variant = self.check_variant(mode, section)
             if variant is not None:
                 variants[mode] = variant
-        return variants if "dark" in variants else None
+        return variants or None
 
     def check_variant(self, mode: str, section: object) -> PaletteVariant | None:
         f = "palette.toml"
@@ -397,30 +397,41 @@ class _Validator:
             normal = self.check_ansi(mode, "normal", ansi.get("normal"))
             bright = self.check_ansi(mode, "bright", ansi.get("bright"))
 
-        bark = self.check_art(mode, section.get("art", {}))
+        bark, ink = self.check_art(mode, section.get("art", {}))
 
         if len(self.report.errors) > start:
             return None
         self.check_contrast(mode, roles)
-        return PaletteVariant(roles=roles, ansi_normal=tuple(normal), ansi_bright=tuple(bright), names=names, bark=bark)
+        if ink and contrast_ratio(ink, roles["background"]) < UI_CONTRAST:
+            self.warn(f, f"[{mode}.art] ink on background is {contrast_ratio(ink, roles['background']):.2f}:1, below the {UI_CONTRAST}:1 target")
+        return PaletteVariant(roles=roles, ansi_normal=tuple(normal), ansi_bright=tuple(bright), names=names, bark=bark, ink=ink)
 
-    def check_art(self, mode: str, art: object) -> tuple[str, ...]:
-        """Optional artwork colours: `bark` fills shapes of class bark0, bark1, ... in order."""
+    def check_art(self, mode: str, art: object) -> tuple[tuple[str, ...], str]:
+        """Optional artwork colours.
+
+        `bark` fills shapes of class bark0, bark1, ... in order; `ink` replaces
+        the accent as the artwork's line colour (shapes of class `accent` keep
+        the accent).
+        """
         f = "palette.toml"
         if not isinstance(art, dict):
             self.error(f, f"[{mode}.art] must be a table")
-            return ()
-        for key in sorted(set(art) - {"bark"}):
-            self.error(f, f"[{mode}.art] unknown key {key!r}; expected bark")
+            return (), ""
+        for key in sorted(set(art) - {"bark", "ink"}):
+            self.error(f, f"[{mode}.art] unknown key {key!r}; expected bark or ink")
+        ink = art.get("ink", "")
+        if ink and not is_hex_color(ink):
+            self.error(f, f"[{mode}.art] ink = {ink!r} is not a #RRGGBB color")
+            ink = ""
         bark = art.get("bark", [])
         if not isinstance(bark, list) or not (bark == [] or 2 <= len(bark) <= BARK_MAX):
             self.error(f, f"[{mode}.art] bark must be a list of 2-{BARK_MAX} colors")
-            return ()
+            return (), ink
         bad = [f"{i}: {c!r}" for i, c in enumerate(bark) if not is_hex_color(c)]
         if bad:
             self.error(f, f"[{mode}.art] bark has invalid colors ({', '.join(bad)})")
-            return ()
-        return tuple(bark)
+            return (), ink
+        return tuple(bark), ink
 
     def check_names(self, mode: str, names: object) -> dict[str, str]:
         f = "palette.toml"

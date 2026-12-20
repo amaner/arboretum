@@ -1,0 +1,32 @@
+# Style references supplied by the project owner (2026-12-20). Kept in
+# reference/ (ignored by Git) and used only for composition and style. Nothing is
+# traced or copied from them, so the original artwork can be CC0.
+
+[[source]]
+title = "Illawarra Flame Tree in Bloom"
+file = "reference/style-silhouette.png"
+creator = "supplied by project owner; origin not recorded"
+license = "not for redistribution"
+size = "1671x941"
+sha256 = "f26021d03d9437d099733d66918f6676022773eb7eb2b185c738d8e75b050682"
+use = "style-reference"
+note = "Tree on near-black, subject left: pale trunk, spreading branches, scarlet bell flowers over the crown, ferns and fallen blossoms at the foot."
+
+[[source]]
+title = "Vintage Illawarra Flame Tree Botanical Plate"
+file = "reference/style-herbarium.png"
+creator = "supplied by project owner; origin not recorded"
+license = "not for redistribution"
+size = "1536x1024"
+sha256 = "69ee74e9155ab025669177d443db5d4673fbbaec859e7b02acfb1f7c773879ac"
+use = "style-reference"
+note = "Light parchment plate: flowering tree, adult and juvenile leaves, flowering branch, flower, flower section, closed and open follicles. Layout and style only; its flowers with separate petals and maple-like adult leaf were not followed."
+
+[[source]]
+title = "Owner's palette and fact notes"
+file = "reference/notes.md"
+creator = "project owner"
+license = "project notes"
+sha256 = "dc439b993e465966e8947b48276e13165b9992d9c63b04b6f5124b84d3fa0546"
+use = "palette"
+note = "Flame and Porcelain light palette adopted (chosen over Scarlet Ember and Crimson Canopy); muted and warning darkened for contrast, secondary renamed Kurrajong Leaf, ANSI colours and artwork ink derived. Corrected: height to 35 m (PlantNET); the maple-like leaf is juvenile; 'no true petals' stated as a fused perianth tube. Not adopted: phenology rendering parameters (only a three-stage vignette)."

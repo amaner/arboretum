@@ -136,3 +136,26 @@ def test_bark_list_is_validated(species_copy):
     toml.write_text(toml.read_text() + '\n[dark.art]\nbark = ["#123456"]\n')
     report = validate_species(species_copy)
     assert any("bark must be a list of 2-8 colors" in str(e) for e in report.errors)
+
+
+def test_light_theme_build(tmp_path):
+    s = validate_species(SPECIES_ROOT / "illawarra").species
+    rows = {k: v for k, v, _ in omarchy.colors(s)}
+    bg = s.primary.roles["background"]
+    assert rows["mode"] == "light"
+    # Light themes darken their panels only slightly, like Omarchy's stock light themes.
+    assert rows["dark_background"] == mix(bg, "#000000", 5)
+    assert rows["darker_background"] == mix(bg, "#000000", 10)
+    pkg = omarchy.build(s, tmp_path)
+    assert (pkg / "light.mode").is_file()
+    assert 'mode = "light"' in (pkg / "manifest.toml").read_text()
+
+
+def test_art_ink_and_accent_classes():
+    s = validate_species(SPECIES_ROOT / "illawarra").species
+    p = s.primary
+    svg = compose(s, "herbarium", 1920, 1080)
+    assert f'color="{p.ink}"' in svg
+    assert f".accent{{fill:{p.roles['accent']}}}" in svg
+    assert f".accent-line{{stroke:{p.roles['accent']}}}" in svg
+    assert f".paper{{fill:{p.roles['background']}}}" in svg

@@ -91,7 +91,7 @@ secondary text, so Arboretum's `muted` maps to `dark_foreground` instead.
 | `selection`, `selection_background` | `selection` |
 | `background` | `background` |
 | `lighter_background` | `surface` |
-| `dark_background`, `darker_background` | `background` mixed 25% and 50% toward black |
+| `dark_background`, `darker_background` | `background` mixed 25% and 50% toward black (dark themes, Omarchy's own fallback); 5% and 10% for light themes, as in Omarchy's stock light themes such as Flexoki Light |
 | `foreground`, `bright_foreground`, `cursor`, `selection_foreground` | `foreground` |
 | `dark_foreground` | `muted` |
 | `light_foreground` | ANSI normal 7 |

@@ -3,7 +3,7 @@
 Desktop themes inspired by remarkable trees. Each theme pairs a botanically
 motivated palette with a recognizable silhouette and restrained botanical artwork.
 
-> **Status:** early development. Queñoa, Socotra, Ginkgo and Deglupta build as installable Omarchy themes.
+> **Status:** early development. Queñoa, Socotra, Ginkgo, Deglupta and Illawarra (the first light theme) build as installable Omarchy themes.
 
 ## Themes
 
@@ -16,6 +16,7 @@ herbarium plate, and a palette whose colours are named for the tree's landscape.
 |---|---|---|
 | [Deglupta](#deglupta--eucalyptus-deglupta) | *Eucalyptus deglupta* | New: palette in trial on Omarchy 4.6.1; silhouette and herbarium artwork v1 |
 | [Ginkgo](#ginkgo--ginkgo-biloba) | *Ginkgo biloba* | Palette approved on Omarchy 4.6.1; silhouette and herbarium artwork v1 |
+| [Illawarra](#illawarra--brachychiton-acerifolius) | *Brachychiton acerifolius* | New: first light theme, palette in trial on Omarchy 4.6.1; silhouette and herbarium artwork v1 |
 | [Queñoa](#queñoa--polylepis-tarapacana) | *Polylepis tarapacana* | Palette in daily use on Omarchy 4.6.1; silhouette and herbarium artwork v1 |
 | [Socotra](#socotra--dracaena-cinnabari) | *Dracaena cinnabari* | New: palette in trial on Omarchy 4.6.1; silhouette and herbarium artwork v1 |
 
@@ -48,6 +49,21 @@ Ginkgoaceae · China
 </p>
 
 <img src="docs/gallery/ginkgo-palette.svg" alt="Ginkgo palette">
+
+### Illawarra · *Brachychiton acerifolius*
+
+Malvaceae · Eastern Australia · light theme
+
+**Status:** New: first light theme, palette in trial on Omarchy 4.6.1; silhouette and herbarium artwork v1
+
+> A deciduous rainforest tree: it stands leafless for a time between October and December and usually flowers then, so the scarlet bells cover bare branches.
+
+<p>
+  <img src="docs/gallery/illawarra-silhouette.png" width="49%" alt="Illawarra silhouette wallpaper">
+  <img src="docs/gallery/illawarra-herbarium.png" width="49%" alt="Illawarra herbarium plate wallpaper">
+</p>
+
+<img src="docs/gallery/illawarra-palette.svg" alt="Illawarra palette">
 
 ### Queñoa · *Polylepis tarapacana*
 

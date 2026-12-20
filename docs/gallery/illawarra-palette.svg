@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="250" viewBox="0 0 960 250">
+<title>Illawarra palette</title>
+<rect width="960" height="250" rx="10" fill="#F3EDE3"/>
+<rect x="24" y="24" width="72" height="72" rx="6" fill="#F3EDE3" stroke="#6E635B" stroke-opacity="0.5"/>
+<text x="24" y="113" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#302B29">Botanical</text>
+<text x="24" y="126" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#302B29">Porcelain</text>
+<text x="24" y="141" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#6E635B">#F3EDE3</text>
+<rect x="108" y="24" width="72" height="72" rx="6" fill="#E8DFD2" stroke="#6E635B" stroke-opacity="0.5"/>
+<text x="108" y="113" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#302B29">Aged Paper</text>
+<text x="108" y="141" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#6E635B">#E8DFD2</text>
+<rect x="192" y="24" width="72" height="72" rx="6" fill="#D8CBBE"/>
+<text x="192" y="113" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#302B29">Sandstone</text>
+<text x="192" y="141" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#6E635B">#D8CBBE</text>
+<rect x="276" y="24" width="72" height="72" rx="6" fill="#302B29"/>
+<text x="276" y="113" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#302B29">Seedpod Ink</text>
+<text x="276" y="141" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#6E635B">#302B29</text>
+<rect x="360" y="24" width="72" height="72" rx="6" fill="#6E635B"/>
+<text x="360" y="113" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#302B29">Weathered</text>
+<text x="360" y="126" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#302B29">Timber</text>
+<text x="360" y="141" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#6E635B">#6E635B</text>
+<rect x="444" y="24" width="72" height="72" rx="6" fill="#B9383E"/>
+<text x="444" y="113" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#302B29">Flame Red</text>
+<text x="444" y="141" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#6E635B">#B9383E</text>
+<rect x="528" y="24" width="72" height="72" rx="6" fill="#D65B4F"/>
+<text x="528" y="113" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#302B29">Vermilion</text>
+<text x="528" y="141" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#6E635B">#D65B4F</text>
+<rect x="612" y="24" width="72" height="72" rx="6" fill="#56734F"/>
+<text x="612" y="113" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#302B29">Kurrajong</text>
+<text x="612" y="126" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#302B29">Leaf</text>
+<text x="612" y="141" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#6E635B">#56734F</text>
+<rect x="696" y="24" width="72" height="72" rx="6" fill="#496D82"/>
+<text x="696" y="113" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#302B29">Coastal</text>
+<text x="696" y="126" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#302B29">Slate</text>
+<text x="696" y="141" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#6E635B">#496D82</text>
+<rect x="780" y="24" width="72" height="72" rx="6" fill="#8F6218"/>
+<text x="780" y="113" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#302B29">Seed Gold</text>
+<text x="780" y="141" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#6E635B">#8F6218</text>
+<rect x="864" y="24" width="72" height="72" rx="6" fill="#56734F"/>
+<text x="864" y="113" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#302B29">success</text>
+<text x="864" y="141" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#6E635B">#56734F</text>
+<text x="24" y="164" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#6E635B">terminal: normal / bright</text>
+<rect x="24.0" y="174" width="108.8" height="28" rx="4" fill="#302B29"/>
+<rect x="138.8" y="174" width="108.8" height="28" rx="4" fill="#B9383E"/>
+<rect x="253.5" y="174" width="108.8" height="28" rx="4" fill="#56734F"/>
+<rect x="368.2" y="174" width="108.8" height="28" rx="4" fill="#8F6218"/>
+<rect x="483.0" y="174" width="108.8" height="28" rx="4" fill="#496D82"/>
+<rect x="597.8" y="174" width="108.8" height="28" rx="4" fill="#8A4C7A"/>
+<rect x="712.5" y="174" width="108.8" height="28" rx="4" fill="#3F7772"/>
+<rect x="827.2" y="174" width="108.8" height="28" rx="4" fill="#6E635B"/>
+<rect x="24.0" y="208" width="108.8" height="28" rx="4" fill="#8C8178"/>
+<rect x="138.8" y="208" width="108.8" height="28" rx="4" fill="#D65B4F"/>
+<rect x="253.5" y="208" width="108.8" height="28" rx="4" fill="#6A8A62"/>
+<rect x="368.2" y="208" width="108.8" height="28" rx="4" fill="#A2762A"/>
+<rect x="483.0" y="208" width="108.8" height="28" rx="4" fill="#5F88A0"/>
+<rect x="597.8" y="208" width="108.8" height="28" rx="4" fill="#A8669A"/>
+<rect x="712.5" y="208" width="108.8" height="28" rx="4" fill="#4A8B84"/>
+<rect x="827.2" y="208" width="108.8" height="28" rx="4" fill="#302B29"/>
+</svg>

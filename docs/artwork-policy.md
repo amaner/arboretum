@@ -62,6 +62,12 @@ asset; stochastic generation is not reproducible.
   in the same `<style>` element with a default fill. The composer rewrites them
   from the palette's optional `[dark.art] bark = [...]` list, in order, so the
   colors still come from the palette. Everything else stays one-ink.
+- Two-tone exception, for species whose identity is a flower color
+  (Illawarra): the palette's optional `[<mode>.art] ink` replaces the accent
+  as the ink (`currentColor`), and shapes in the accent use the class `accent`
+  (fill) or `accent-line` (stroke), each defined in the same `<style>` element
+  with a default. The composer rewrites both from the palette's accent.
+- Silhouettes are a single flat color, apart from these exceptions.
 
 ## Drawn by script
 

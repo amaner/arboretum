@@ -1,0 +1,77 @@
+schema_version = 1
+id = "illawarra"
+name = "Illawarra"
+scientific_name = "Brachychiton acerifolius"
+family = "Malvaceae"
+region = "Eastern Australia"
+authority = "(A.Cunn. ex G.Don) F.Muell."
+# One line of progress, shown in the README gallery (`arboretum readme`).
+status = "New: first light theme, palette in trial on Omarchy 4.6.1; silhouette and herbarium artwork v1"
+
+[morphology]
+growth_form = "tall deciduous rainforest tree, to 35 m, with a straight trunk and a broad, irregular crown"
+trunk = "single, straight and smoothly cylindrical, slightly flared at the base"
+branching = "spreading limbs dividing into many fine twigs"
+foliage = "long-stalked leaves, entire or 3-5-lobed; juvenile leaves deeply 5-lobed"
+flowering = "leafless when flowering: scarlet bell-shaped flowers in branched panicles over the whole crown"
+
+[assets]
+silhouette = "assets/silhouette.svg"
+specimen = "assets/specimen.svg"
+
+[composition]
+subject_scale = 0.86
+anchor = "left"
+texture_intensity = 0.0
+
+# Facts shown in the theme README and, where `plate` is set, engraved on the
+# herbarium plate. Every fact needs a source; release requires verified = true.
+
+[[fact]]
+text = "A deciduous rainforest tree: it stands leafless for a time between October and December and usually flowers then, so the scarlet bells cover bare branches."
+source = "rfk"
+verified = true
+
+[[fact]]
+text = "Native to the rainforests of eastern Australia, from south-eastern New South Wales to Cape York Peninsula; in the north it grows from near sea level to 1,000 m."
+plate = "S.E. NEW SOUTH WALES – CAPE YORK"
+source = "rfk"
+verified = true
+
+[[fact]]
+text = "Its name means maple-leaved, but the maple shape is a juvenile one: seedling leaves start smooth-edged, are lobed by the third or fourth leaf and five-lobed by the tenth, while adult leaves are often entire or only shallowly three-lobed."
+source = "plantnet"
+verified = true
+
+[[fact]]
+text = "Each scarlet bell is a perianth, a tube of fused parts 20–30 mm long, rather than a ring of separate petals."
+source = "rfk"
+verified = true
+
+[[fact]]
+text = "Its boat-shaped follicles, about 10 cm long, split along one side to show rows of yellow seeds packed in stiff hairs that irritate the skin."
+source = "wikipedia"
+verified = true
+
+[[fact]]
+text = "When insects wound its fruits they exude a mucilage that can lift the paint off cars parked beneath."
+source = "rfk"
+verified = true
+
+[[reference]]
+id = "rfk"
+citation = "Australian Tropical Rainforest Plants (RFK). Brachychiton acerifolius (A.Cunn. ex G.Don) F.Muell. CSIRO, 2020 web edition."
+url = "https://apps.lucidcentral.org/rainforest/text/entities/brachychiton_acerifolius.htm"
+checked = "2026-12-20: stem, leaves, flowers, fruit, seedlings, distribution and natural-history notes read"
+
+[[reference]]
+id = "plantnet"
+citation = "Harden, G.J. (1990; ed. K.L. Wilson 2010). Brachychiton acerifolius. In PlantNET, the NSW Plant Information Network System. Royal Botanic Gardens and Domain Trust, Sydney."
+url = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Brachychiton~acerifolius"
+checked = "2026-12-20: description and distribution read (tree to 35 m; adult leaves entire or shallowly 3-lobed, juvenile deeply 5-lobed; follicle c. 10 cm)"
+
+[[reference]]
+id = "wikipedia"
+citation = "Wikipedia contributors. Brachychiton acerifolius. Wikipedia, The Free Encyclopedia. Accessed 2026-12-20."
+url = "https://en.wikipedia.org/wiki/Brachychiton_acerifolius"
+checked = "2026-12-20: fruit (boat-shaped, c. 10 cm, ripening May-August, yellow seeds in irritating hairs) read; consistent with PlantNET's follicle size"
