@@ -6,6 +6,8 @@ family = "Rosaceae"
 region = "Andean Altiplano"
 authority = "Phil."
 elevation_m = [3400, 5013]
+# One line of progress, shown in the README gallery (`arboretum readme`).
+status = "Palette in daily use on Omarchy 4.6.1; silhouette and herbarium artwork v1"
 
 [morphology]
 growth_form = "irregular spreading"

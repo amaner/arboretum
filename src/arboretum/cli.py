@@ -66,6 +66,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("-o", "--output", type=Path, default=Path("dist"), help="output root (default: dist)")
     p.set_defaults(handler=cmd_build)
 
+    p = sub.add_parser("readme", help="regenerate the README themes gallery and its images")
+    p.add_argument("--check", action="store_true", help="only report whether the gallery is up to date")
+    p.add_argument("--no-render", action="store_true", help="skip re-rendering the wallpaper previews")
+    p.set_defaults(handler=cmd_readme)
+
     p = sub.add_parser("preview", help="palette and wallpaper contact sheet (not implemented yet)")
     p.add_argument("species")
     p.set_defaults(handler=not_implemented)
@@ -197,6 +202,38 @@ def cmd_build(args: argparse.Namespace) -> int:
             print(f"error: {exc}", file=sys.stderr)
             return EXIT_USAGE
     return status
+
+
+def cmd_readme(args: argparse.Namespace) -> int:
+    from . import gallery
+    from .artwork.rasterize import RasterizerMissing
+
+    reports = validate_all(args.species_dir, release=True)
+    failed = [r.species_id for r in reports if not r.ok]
+    if failed:
+        print(f"arboretum readme: not release-valid: {', '.join(failed)}; run `arboretum validate --release`", file=sys.stderr)
+        return EXIT_INVALID
+    species = sorted((r.species for r in reports), key=lambda s: s.name)
+    root = args.species_dir.resolve().parent
+    if args.check:
+        problems = gallery.stale(root, species)
+        for p in problems:
+            print(f"stale: {p}")
+        if problems:
+            print("run `uv run arboretum readme` to update", file=sys.stderr)
+            return EXIT_INVALID
+        print("README gallery is up to date")
+        return EXIT_OK
+    try:
+        for path in gallery.write(root, species, render=not args.no_render):
+            print(path)
+    except RasterizerMissing as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return EXIT_USAGE
+    except ValueError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return EXIT_USAGE
+    return EXIT_OK
 
 
 def not_implemented(args: argparse.Namespace) -> int:

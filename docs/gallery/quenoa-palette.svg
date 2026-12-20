@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="250" viewBox="0 0 960 250">
+<title>Queñoa palette</title>
+<rect width="960" height="250" rx="10" fill="#202925"/>
+<rect x="24" y="24" width="72" height="72" rx="6" fill="#202925" stroke="#B2B8AA" stroke-opacity="0.5"/>
+<text x="24" y="113" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#F4F2EB">Volcanic</text>
+<text x="24" y="126" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#F4F2EB">Obsidian</text>
+<text x="24" y="141" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#B2B8AA">#202925</text>
+<rect x="108" y="24" width="72" height="72" rx="6" fill="#29342E" stroke="#B2B8AA" stroke-opacity="0.5"/>
+<text x="108" y="113" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#F4F2EB">Basalt</text>
+<text x="108" y="141" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#B2B8AA">#29342E</text>
+<rect x="192" y="24" width="72" height="72" rx="6" fill="#38443C"/>
+<text x="192" y="113" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#F4F2EB">Volcanic</text>
+<text x="192" y="126" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#F4F2EB">Ash</text>
+<text x="192" y="141" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#B2B8AA">#38443C</text>
+<rect x="276" y="24" width="72" height="72" rx="6" fill="#F4F2EB"/>
+<text x="276" y="113" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#F4F2EB">Salt Flats</text>
+<text x="276" y="141" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#B2B8AA">#F4F2EB</text>
+<rect x="360" y="24" width="72" height="72" rx="6" fill="#B2B8AA"/>
+<text x="360" y="113" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#F4F2EB">Pumice</text>
+<text x="360" y="141" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#B2B8AA">#B2B8AA</text>
+<rect x="444" y="24" width="72" height="72" rx="6" fill="#C17B50"/>
+<text x="444" y="113" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#F4F2EB">Weathered</text>
+<text x="444" y="126" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#F4F2EB">Copper</text>
+<text x="444" y="141" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#B2B8AA">#C17B50</text>
+<rect x="528" y="24" width="72" height="72" rx="6" fill="#DEA17B"/>
+<text x="528" y="113" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#F4F2EB">Fresh Bark</text>
+<text x="528" y="141" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#B2B8AA">#DEA17B</text>
+<rect x="612" y="24" width="72" height="72" rx="6" fill="#89977F"/>
+<text x="612" y="113" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#F4F2EB">Queñoa Sage</text>
+<text x="612" y="141" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#B2B8AA">#89977F</text>
+<rect x="696" y="24" width="72" height="72" rx="6" fill="#83A9C0"/>
+<text x="696" y="113" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#F4F2EB">Alpine Sky</text>
+<text x="696" y="141" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#B2B8AA">#83A9C0</text>
+<rect x="780" y="24" width="72" height="72" rx="6" fill="#E3CA8C"/>
+<text x="780" y="113" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#F4F2EB">Alpine Gold</text>
+<text x="780" y="141" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#B2B8AA">#E3CA8C</text>
+<rect x="864" y="24" width="72" height="72" rx="6" fill="#B1C39B"/>
+<text x="864" y="113" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#F4F2EB">Bright Sage</text>
+<text x="864" y="141" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#B2B8AA">#B1C39B</text>
+<text x="24" y="164" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#B2B8AA">terminal: normal / bright</text>
+<rect x="24.0" y="174" width="108.8" height="28" rx="4" fill="#38443C"/>
+<rect x="138.8" y="174" width="108.8" height="28" rx="4" fill="#C47165"/>
+<rect x="253.5" y="174" width="108.8" height="28" rx="4" fill="#89977F"/>
+<rect x="368.2" y="174" width="108.8" height="28" rx="4" fill="#C7AD70"/>
+<rect x="483.0" y="174" width="108.8" height="28" rx="4" fill="#7295AB"/>
+<rect x="597.8" y="174" width="108.8" height="28" rx="4" fill="#A48CA6"/>
+<rect x="712.5" y="174" width="108.8" height="28" rx="4" fill="#7CA9A0"/>
+<rect x="827.2" y="174" width="108.8" height="28" rx="4" fill="#D5D9CF"/>
+<rect x="24.0" y="208" width="108.8" height="28" rx="4" fill="#69786D"/>
+<rect x="138.8" y="208" width="108.8" height="28" rx="4" fill="#E49383"/>
+<rect x="253.5" y="208" width="108.8" height="28" rx="4" fill="#B1C39B"/>
+<rect x="368.2" y="208" width="108.8" height="28" rx="4" fill="#E3CA8C"/>
+<rect x="483.0" y="208" width="108.8" height="28" rx="4" fill="#9ABCD1"/>
+<rect x="597.8" y="208" width="108.8" height="28" rx="4" fill="#C6A9C8"/>
+<rect x="712.5" y="208" width="108.8" height="28" rx="4" fill="#A0CDC2"/>
+<rect x="827.2" y="208" width="108.8" height="28" rx="4" fill="#F4F2EB"/>
+</svg>

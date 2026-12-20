@@ -37,6 +37,7 @@ PLACEHOLDER = "TBD"
 REQUIRED_TEXT_FIELDS = ("id", "name", "scientific_name", "family", "region")
 PROVENANCE_FIELDS = ("file", "creator", "source_url", "license", "sha256", "method")
 FACT_MAX_CHARS = 320
+STATUS_MAX_CHARS = 120
 PLATE_MAX_CHARS = 40
 
 # Crude SVG safety screen; full sanitization happens at acquisition time.
@@ -210,6 +211,11 @@ class _Validator:
             self.error(f, "authority must be a string")
         else:
             fields["authority"] = authority
+        status = data.get("status", "")
+        if not isinstance(status, str) or len(status) > STATUS_MAX_CHARS or "\n" in status:
+            self.error(f, f"status must be a single line of at most {STATUS_MAX_CHARS} characters")
+        else:
+            fields["status"] = status
         fields["elevation_m"] = self.check_elevation(data.get("elevation_m"))
         fields["references"] = self.check_references(data.get("reference", []))
         fields["facts"] = self.check_facts(data.get("fact", []), {r.id for r in fields["references"]})

@@ -49,6 +49,7 @@ class Species:
     composition: Composition = field(default_factory=Composition)
     palettes: dict[str, PaletteVariant] = field(default_factory=dict)
     authority: str = ""
+    status: str = ""  # one-line progress note, shown in the README gallery
     elevation_m: tuple[int, int] | None = None
     facts: tuple[Fact, ...] = ()
     references: tuple[Reference, ...] = ()

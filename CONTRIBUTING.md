@@ -9,7 +9,16 @@ and botanical exercise: data files and artwork, not new code.
 2. Add `species.toml` and `palette.toml`, using `species/quenoa/` as the reference.
 3. Add artwork under `assets/` and describe every file in `provenance.toml`.
 4. Run `uv run arboretum validate <id> --release` and fix every reported problem.
-5. Include palette and wallpaper previews in your pull request.
+5. Set a one-line `status` in `species.toml`, then run `uv run arboretum readme`.
+   It adds the species to the README's Themes gallery and renders its previews
+   into `docs/gallery/`. Commit those with the species.
+
+## Keeping the README current
+
+The README's Themes gallery is generated from species data, so it changes with
+the themes. Whenever a theme's palette, artwork, facts or progress changes, update
+its `status` if needed and run `uv run arboretum readme`. A test
+(`arboretum readme --check`) fails while the gallery is out of date.
 
 ## Artwork rights
 

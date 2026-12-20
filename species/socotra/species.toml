@@ -6,6 +6,8 @@ family = "Asparagaceae"
 region = "Socotra, Yemen"
 authority = "Balf.f."
 elevation_m = [300, 1480]
+# One line of progress, shown in the README gallery (`arboretum readme`).
+status = "New: palette in trial on Omarchy 4.6.1; silhouette and herbarium artwork v1"
 
 [morphology]
 growth_form = "umbrella-shaped crown on a single stout trunk"
