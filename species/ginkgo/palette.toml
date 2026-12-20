@@ -1,0 +1,35 @@
+schema_version = 1
+
+# Golden Relict: ginkgo gold against a cool, overcast autumn sky.
+[dark]
+background = "#252A35"
+surface = "#303746"
+selection = "#424B5C"
+foreground = "#F2EBDD"
+muted = "#B2B7BE"
+accent = "#D9B64C"
+accent_bright = "#F2D77E"
+secondary = "#92A5B7"
+info = "#92A5C8"
+error = "#E9A39B"
+warning = "#B58B35"
+success = "#A8BE79"
+
+# Names given to each role: they tell the species' landscape.
+[dark.names]
+background = "Ancient Slate"
+surface = "Twilight Stone"
+selection = "Fossil Slate"
+foreground = "Pale Parchment"
+muted = "Weathered Silver"
+accent = "Ginkgo Gold"
+accent_bright = "Sunlit Canopy"
+secondary = "November Sky"
+info = "Glacial Blue"
+warning = "Autumn Ochre"
+
+# Omarchy 4.x replaces ANSI 0 with background and ANSI 7 with foreground;
+# the values here apply on Omarchy 3.x and other targets.
+[dark.ansi]
+normal = ["#424B5C", "#D08079", "#A8BE79", "#D9B64C", "#92A5C8", "#B6A0C7", "#83B8B5", "#D8D9D5"]
+bright = ["#717C8D", "#E9A39B", "#C9DDA0", "#F2D77E", "#B4C6E5", "#D4BDE3", "#A6D6D0", "#F2EBDD"]

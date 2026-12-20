@@ -154,3 +154,12 @@ def test_socotra_is_release_ready():
     assert s.elevation_m == (300, 1480)
     assert s.authority == "Balf.f."
     assert all(f.verified for f in s.facts)
+
+
+def test_ginkgo_is_release_ready():
+    report = validate_species(SPECIES_ROOT / "ginkgo", release=True)
+    assert report.ok, [str(e) for e in report.errors]
+    s = report.species
+    assert s.authority == "L."
+    assert s.elevation_m is None
+    assert {r.id for r in s.references} == {"gymnosperm-db", "wang-2020"}

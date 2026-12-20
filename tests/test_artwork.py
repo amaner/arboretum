@@ -12,6 +12,8 @@ ART = [
     ("quenoa", "herbarium.py", "specimen.svg"),
     ("socotra", "silhouette.py", "silhouette.svg"),
     ("socotra", "herbarium.py", "specimen.svg"),
+    ("ginkgo", "silhouette.py", "silhouette.svg"),
+    ("ginkgo", "herbarium.py", "specimen.svg"),
 ]
 
 

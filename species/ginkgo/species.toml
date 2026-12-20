@@ -1,0 +1,66 @@
+schema_version = 1
+id = "ginkgo"
+name = "Ginkgo"
+scientific_name = "Ginkgo biloba"
+family = "Ginkgoaceae"
+region = "China"
+authority = "L."
+# One line of progress, shown in the README gallery (`arboretum readme`).
+status = "New: palette in trial on Omarchy 4.6.1; silhouette and herbarium artwork v1"
+
+[morphology]
+growth_form = "single straight trunk; crown ovoid, often asymmetric, primary branches ascending at about 45 degrees"
+trunk = "single, straight"
+branching = "long shoots bearing stubby short shoots at regular intervals"
+foliage = "fan-shaped leaves with repeatedly forking veins, clustered on short shoots; golden in autumn, deciduous"
+bark = "grey, with short irregular furrows"
+
+[assets]
+silhouette = "assets/silhouette.svg"
+specimen = "assets/specimen.svg"
+
+[composition]
+subject_scale = 0.82
+anchor = "left"
+texture_intensity = 0.0
+
+# Facts shown in the theme README and, where `plate` is set, engraved on the
+# herbarium plate. Every fact needs a source; release requires verified = true.
+
+[[fact]]
+text = "The last survivor of an ancient lineage: alone in its genus, family and order, and its genus, dating to the early Jurassic about 200 million years ago, is the oldest of any living seed plant."
+plate = "≈ 200 million years"
+source = "gymnosperm-db"
+verified = true
+
+[[fact]]
+text = "It bears neither flowers nor fruit. Male trees shed pollen from catkin-like cones; on female trees, ovules ripen into seeds whose fleshy outer coat smells foul when it softens."
+source = "gymnosperm-db"
+verified = true
+
+[[fact]]
+text = "Like the cycads, and unlike every other seed plant, it fertilises its eggs with free-swimming sperm, first seen by Sakugoro Hirase in 1896."
+source = "gymnosperm-db"
+verified = true
+
+[[fact]]
+text = "Trees around 600 years old grow, photosynthesise and set viable seed as well as young ones: their living tissues show little sign of ageing."
+source = "wang-2020"
+verified = true
+
+[[fact]]
+text = "Planted in cities around the world, yet listed as Endangered in the wild, where only a few populations in China survive. Those in the Dalou Mountains of Guizhou appear to be a true glacial refuge."
+source = "gymnosperm-db"
+verified = true
+
+[[reference]]
+id = "gymnosperm-db"
+citation = "Earle, C. J. (ed.). Ginkgo biloba. The Gymnosperm Database. Accessed 2026-12-19."
+url = "https://conifers.org/gi/"
+checked = "2026-12-19: taxonomic notes, description, distribution (Tang et al. 2012), remarkable specimens and remarks (motile sperm) read; IUCN status (Endangered, 2021) confirmed on Plants of the World Online"
+
+[[reference]]
+id = "wang-2020"
+citation = "Wang, L., Cui, J., Jin, B., et al. (2020). Multifeature analyses of vascular cambial cells reveal longevity mechanisms in old Ginkgo biloba trees. Proceedings of the National Academy of Sciences 117(4): 2201-2210."
+url = "https://doi.org/10.1073/pnas.1916548117"
+checked = "2026-12-19: abstract read; trees 15-667 years old sampled, leaf area, photosynthesis and seed germination similar up to about 600 years"

@@ -3,7 +3,7 @@
 Desktop themes inspired by remarkable trees. Each theme pairs a botanically
 motivated palette with a recognizable silhouette and restrained botanical artwork.
 
-> **Status:** early development. Queñoa and Socotra build as installable Omarchy themes.
+> **Status:** early development. Queñoa, Socotra and Ginkgo build as installable Omarchy themes.
 
 ## Themes
 
@@ -14,8 +14,24 @@ herbarium plate, and a palette whose colours are named for the tree's landscape.
 
 | Theme | Species | Status |
 |---|---|---|
+| [Ginkgo](#ginkgo--ginkgo-biloba) | *Ginkgo biloba* | New: palette in trial on Omarchy 4.6.1; silhouette and herbarium artwork v1 |
 | [Queñoa](#queñoa--polylepis-tarapacana) | *Polylepis tarapacana* | Palette in daily use on Omarchy 4.6.1; silhouette and herbarium artwork v1 |
 | [Socotra](#socotra--dracaena-cinnabari) | *Dracaena cinnabari* | New: palette in trial on Omarchy 4.6.1; silhouette and herbarium artwork v1 |
+
+### Ginkgo · *Ginkgo biloba*
+
+Ginkgoaceae · China
+
+**Status:** New: palette in trial on Omarchy 4.6.1; silhouette and herbarium artwork v1
+
+> The last survivor of an ancient lineage: alone in its genus, family and order, and its genus, dating to the early Jurassic about 200 million years ago, is the oldest of any living seed plant.
+
+<p>
+  <img src="docs/gallery/ginkgo-silhouette.png" width="49%" alt="Ginkgo silhouette wallpaper">
+  <img src="docs/gallery/ginkgo-herbarium.png" width="49%" alt="Ginkgo herbarium plate wallpaper">
+</p>
+
+<img src="docs/gallery/ginkgo-palette.svg" alt="Ginkgo palette">
 
 ### Queñoa · *Polylepis tarapacana*
 

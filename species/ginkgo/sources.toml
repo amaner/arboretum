@@ -1,0 +1,32 @@
+# Style references supplied by the project owner (2026-12-19). Kept in
+# reference/ (ignored by Git) and used only for composition and style. Nothing is
+# traced or copied from them, so the original artwork can be CC0.
+
+[[source]]
+title = "Golden Ginkgo Tree Silhouette"
+file = "reference/style-silhouette.png"
+creator = "supplied by project owner; origin not recorded"
+license = "not for redistribution"
+size = "1672x941"
+sha256 = "37d07c56d45138e47225e134a5e25bf760bf8f1291737dd6068f447249b6ca4e"
+use = "style-reference"
+note = "Gold silhouette on slate, subject left, leaning trunk with flared roots, open crown of fan-leaf clusters, grass tufts."
+
+[[source]]
+title = "Ginkgo Botanical Engraving Study"
+file = "reference/style-herbarium.png"
+creator = "supplied by project owner; origin not recorded"
+license = "not for redistribution"
+size = "1672x941"
+sha256 = "979f4e332cbcf732dcfa658fb8e186af9455bb3b34af65f7dcb55233fd2eff18"
+use = "style-reference"
+note = "Plate with engraved tree, leaves, leafy short shoot, pollen cones, ovules and seeds. Its spiky pollen grains and separately stalked ovules are not ginkgo and were not used."
+
+[[source]]
+title = "Owner's palette and fact notes"
+file = "reference/notes.md"
+creator = "project owner"
+license = "project notes"
+sha256 = "ffb669b463c7f99dd7b6c4dd0f424407a907250f9c3688650baa02721ae1f723"
+use = "palette"
+note = "Golden Relict palette and ANSI colours adopted; error, warning (Autumn Ochre) and success added. Longevity over 1,000 years not adopted: no hard age data (Gymnosperm Database)."
