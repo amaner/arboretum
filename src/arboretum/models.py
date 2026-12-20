@@ -12,6 +12,7 @@ class PaletteVariant:
     ansi_normal: tuple[str, ...]
     ansi_bright: tuple[str, ...]
     names: dict[str, str] = field(default_factory=dict)  # role -> evocative name
+    bark: tuple[str, ...] = ()  # optional artwork colours for `.barkN` shapes ([<mode>.art] bark)
 
 
 @dataclass(frozen=True)

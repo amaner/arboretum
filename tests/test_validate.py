@@ -163,3 +163,12 @@ def test_ginkgo_is_release_ready():
     assert s.authority == "L."
     assert s.elevation_m is None
     assert {r.id for r in s.references} == {"gymnosperm-db", "wang-2020"}
+
+
+def test_deglupta_is_release_ready():
+    report = validate_species(SPECIES_ROOT / "deglupta", release=True)
+    assert report.ok, [str(e) for e in report.errors]
+    s = report.species
+    assert s.authority == "Blume"
+    assert s.elevation_m == (0, 1800)
+    assert s.dark.bark[0] == "#A9D6BA"

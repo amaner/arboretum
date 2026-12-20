@@ -113,3 +113,26 @@ def test_cli_render(tmp_path):
 
 def test_cli_build_unimplemented_target(capsys):
     assert main(["--species-dir", str(SPECIES_ROOT), "build", "quenoa", "--target", "cosmic"]) == 2
+
+
+def test_bark_colours_come_from_the_palette():
+    from arboretum.artwork.compose import compose
+    from arboretum.validate import validate_species
+
+    from .conftest import SPECIES_ROOT
+
+    s = validate_species(SPECIES_ROOT / "deglupta").species
+    assert len(s.dark.bark) == 6
+    svg = compose(s, "silhouette", 1920, 1080)
+    for i, colour in enumerate(s.dark.bark):
+        assert f".bark{i}{{fill:{colour}}}" in svg
+    assert 'class="bark0"' in svg
+
+
+def test_bark_list_is_validated(species_copy):
+    from arboretum.validate import validate_species
+
+    toml = species_copy / "palette.toml"
+    toml.write_text(toml.read_text() + '\n[dark.art]\nbark = ["#123456"]\n')
+    report = validate_species(species_copy)
+    assert any("bark must be a list of 2-8 colors" in str(e) for e in report.errors)

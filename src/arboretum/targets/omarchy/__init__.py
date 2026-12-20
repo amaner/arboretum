@@ -106,6 +106,8 @@ def readme(species: Species, mode: str = "dark") -> str:
     lines += ["## Palette", "", "| Role | Name | Colour |", "|---|---|---|"]
     for role, value in p.roles.items():
         lines.append(f"| {role} | {p.names.get(role, '')} | `{value.upper()}` |")
+    if p.bark:
+        lines += ["", "Bark colours in the artwork, freshest first: " + ", ".join(f"`{c.upper()}`" for c in p.bark) + "."]
     lines += [
         "",
         "## Install",

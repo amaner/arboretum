@@ -57,6 +57,11 @@ asset; stochastic generation is not reproducible.
   hide what lies behind them (engraving fills, plate background) use the class
   `paper`, defined in one `<style>` rule that the composer rewrites with the
   target background color.
+- Polychrome exception, for species whose identity is a pattern of colors
+  (Deglupta's bark): shapes use the classes `bark0`, `bark1`, ..., each defined
+  in the same `<style>` element with a default fill. The composer rewrites them
+  from the palette's optional `[dark.art] bark = [...]` list, in order, so the
+  colors still come from the palette. Everything else stays one-ink.
 
 ## Drawn by script
 

@@ -49,7 +49,7 @@ def palette_svg(species: Species, mode: str = "dark") -> str:
     chip, gap, pad = 72, 12, 24
     width = pad * 2 + len(roles) * chip + (len(roles) - 1) * gap
     ansi_chip = (width - pad * 2 - 7 * 6) / 8
-    height = 250
+    height = 250 + (58 if p.bark else 0)
     font = 'font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"'
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
@@ -72,6 +72,13 @@ def palette_svg(species: Species, mode: str = "dark") -> str:
         for i, value in enumerate(colors):
             x = pad + i * (ansi_chip + 6)
             out.append(f'<rect x="{x:.1f}" y="{y + 10 + row * 34}" width="{ansi_chip:.1f}" height="28" rx="4" fill="{value.upper()}"/>')
+    if p.bark:
+        y += 92
+        out.append(f'<text x="{pad}" y="{y}" {font} font-size="10" fill="{muted}">bark</text>')
+        bark_chip = (width - pad * 2 - (len(p.bark) - 1) * 6) / len(p.bark)
+        for i, value in enumerate(p.bark):
+            x = pad + i * (bark_chip + 6)
+            out.append(f'<rect x="{x:.1f}" y="{y + 10}" width="{bark_chip:.1f}" height="28" rx="4" fill="{value.upper()}"/>')
     out += ["</svg>", ""]
     return "\n".join(out)
 

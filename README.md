@@ -3,7 +3,7 @@
 Desktop themes inspired by remarkable trees. Each theme pairs a botanically
 motivated palette with a recognizable silhouette and restrained botanical artwork.
 
-> **Status:** early development. Queñoa, Socotra and Ginkgo build as installable Omarchy themes.
+> **Status:** early development. Queñoa, Socotra, Ginkgo and Deglupta build as installable Omarchy themes.
 
 ## Themes
 
@@ -14,9 +14,25 @@ herbarium plate, and a palette whose colours are named for the tree's landscape.
 
 | Theme | Species | Status |
 |---|---|---|
+| [Deglupta](#deglupta--eucalyptus-deglupta) | *Eucalyptus deglupta* | New: palette in trial on Omarchy 4.6.1; silhouette and herbarium artwork v1 |
 | [Ginkgo](#ginkgo--ginkgo-biloba) | *Ginkgo biloba* | Palette approved on Omarchy 4.6.1; silhouette and herbarium artwork v1 |
 | [Queñoa](#queñoa--polylepis-tarapacana) | *Polylepis tarapacana* | Palette in daily use on Omarchy 4.6.1; silhouette and herbarium artwork v1 |
 | [Socotra](#socotra--dracaena-cinnabari) | *Dracaena cinnabari* | New: palette in trial on Omarchy 4.6.1; silhouette and herbarium artwork v1 |
+
+### Deglupta · *Eucalyptus deglupta*
+
+Myrtaceae · Philippines, Indonesia and New Guinea · 0–1,800 m
+
+**Status:** New: palette in trial on Omarchy 4.6.1; silhouette and herbarium artwork v1
+
+> The only eucalypt adapted to lowland and lower montane rainforest, from sea level to 1,800 m in the Philippines, Indonesia and New Guinea, where rain exceeds 150 mm in most months.
+
+<p>
+  <img src="docs/gallery/deglupta-silhouette.png" width="49%" alt="Deglupta silhouette wallpaper">
+  <img src="docs/gallery/deglupta-herbarium.png" width="49%" alt="Deglupta herbarium plate wallpaper">
+</p>
+
+<img src="docs/gallery/deglupta-palette.svg" alt="Deglupta palette">
 
 ### Ginkgo · *Ginkgo biloba*
 

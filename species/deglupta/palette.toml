@@ -1,0 +1,40 @@
+schema_version = 1
+
+# Iridescent Bark: the blue and violet stages of the bark on a deep forest night.
+[dark]
+background = "#282632"
+surface = "#35323F"
+selection = "#484453"
+foreground = "#EEE8E5"
+muted = "#B5AFBF"
+accent = "#B09AC7"
+accent_bright = "#D2BFE5"
+secondary = "#85BA9B"
+info = "#83B2C7"
+error = "#DC9AA6"
+warning = "#D2A071"
+success = "#85BA9B"
+
+# Names given to each role: they tell the species' landscape.
+[dark.names]
+background = "Violet Obsidian"
+surface = "Twilight Bark"
+selection = "Mineral Slate"
+foreground = "Moonlit Ivory"
+muted = "Weathered Silver"
+accent = "Bark Amethyst"
+accent_bright = "Pale Orchid"
+secondary = "Young Emerald"
+info = "Tropical Azure"
+warning = "Peeling Amber"
+
+# Omarchy 4.x replaces ANSI 0 with background and ANSI 7 with foreground;
+# the values here apply on Omarchy 3.x and other targets.
+[dark.ansi]
+normal = ["#484453", "#BC7885", "#85BA9B", "#D2A071", "#83B2C7", "#B09AC7", "#7DBDB6", "#D8D2D8"]
+bright = ["#7A7487", "#DC9AA6", "#A9D6BA", "#EAC293", "#A8D0E2", "#D2BFE5", "#A6DDD6", "#EEE8E5"]
+
+# Artwork colours for the bark, from freshly exposed to mature: fresh cambium,
+# young emerald, azure, amethyst, amber, crimson. Shapes of class bark0..bark5.
+[dark.art]
+bark = ["#A9D6BA", "#85BA9B", "#83B2C7", "#B09AC7", "#D2A071", "#BC7885"]

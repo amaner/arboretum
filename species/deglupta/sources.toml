@@ -1,0 +1,32 @@
+# Style references supplied by the project owner (2026-12-20). Kept in
+# reference/ (ignored by Git) and used only for composition and style. Nothing is
+# traced or copied from them, so the original artwork can be CC0.
+
+[[source]]
+title = "Rainbow Eucalyptus in a Dark Forest"
+file = "reference/style-silhouette.png"
+creator = "supplied by project owner; origin not recorded"
+license = "not for redistribution"
+size = "1672x941"
+sha256 = "4e397f6c7d8e8aa049734afb5d6856f2957f81cdda4697dd5b7e418d9ca2df8a"
+use = "style-reference"
+note = "Tree on dark green, subject left: tall straight multicoloured trunk, buttress roots, high crown of pointed leaves, ferns at the foot."
+
+[[source]]
+title = "Vintage Rainbow Eucalyptus Botanical Plate"
+file = "reference/style-herbarium.png"
+creator = "supplied by project owner; origin not recorded"
+license = "not for redistribution"
+size = "1536x1024"
+sha256 = "63743273fe8c29f0d7be0fcd8ad2ae1bf3d47ed28fed3451cbb4ee1e8da62e3b"
+use = "style-reference"
+note = "Light parchment plate: tree with rainforest, bark study, leafy branch, leaf, flowers and buds, bud, capsule, seeds. Layout and study selection only; Arboretum plates stay dark."
+
+[[source]]
+title = "Owner's palette and fact notes"
+file = "reference/notes.md"
+creator = "project owner"
+license = "project notes"
+sha256 = "0583d523d7702993806c1780c7ddb4d0c402cbc52ca3f0c687f34a6efcabfcd8"
+use = "palette"
+note = "Iridescent Bark palette adopted (chosen over Chromatic Rainforest, whose background is close to Queñoa's). ANSI colours derived from it; bark artwork colours added. Not adopted: exact bark colour sequence, Northern Hemisphere claim, 1850 date (unverified)."

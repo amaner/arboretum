@@ -38,6 +38,7 @@ REQUIRED_TEXT_FIELDS = ("id", "name", "scientific_name", "family", "region")
 PROVENANCE_FIELDS = ("file", "creator", "source_url", "license", "sha256", "method")
 FACT_MAX_CHARS = 320
 STATUS_MAX_CHARS = 120
+BARK_MAX = 8
 PLATE_MAX_CHARS = 40
 
 # Crude SVG safety screen; full sanitization happens at acquisition time.
@@ -380,7 +381,7 @@ class _Validator:
                 self.error(f, f"[{mode}] is missing role {role!r}")
         names = self.check_names(mode, section.get("names", {}))
         for key, value in section.items():
-            if key in ("ansi", "names"):
+            if key in ("ansi", "names", "art"):
                 continue
             if not is_hex_color(value):
                 self.error(f, f"[{mode}] {key} = {value!r} is not a #RRGGBB color")
@@ -396,10 +397,30 @@ class _Validator:
             normal = self.check_ansi(mode, "normal", ansi.get("normal"))
             bright = self.check_ansi(mode, "bright", ansi.get("bright"))
 
+        bark = self.check_art(mode, section.get("art", {}))
+
         if len(self.report.errors) > start:
             return None
         self.check_contrast(mode, roles)
-        return PaletteVariant(roles=roles, ansi_normal=tuple(normal), ansi_bright=tuple(bright), names=names)
+        return PaletteVariant(roles=roles, ansi_normal=tuple(normal), ansi_bright=tuple(bright), names=names, bark=bark)
+
+    def check_art(self, mode: str, art: object) -> tuple[str, ...]:
+        """Optional artwork colours: `bark` fills shapes of class bark0, bark1, ... in order."""
+        f = "palette.toml"
+        if not isinstance(art, dict):
+            self.error(f, f"[{mode}.art] must be a table")
+            return ()
+        for key in sorted(set(art) - {"bark"}):
+            self.error(f, f"[{mode}.art] unknown key {key!r}; expected bark")
+        bark = art.get("bark", [])
+        if not isinstance(bark, list) or not (bark == [] or 2 <= len(bark) <= BARK_MAX):
+            self.error(f, f"[{mode}.art] bark must be a list of 2-{BARK_MAX} colors")
+            return ()
+        bad = [f"{i}: {c!r}" for i, c in enumerate(bark) if not is_hex_color(c)]
+        if bad:
+            self.error(f, f"[{mode}.art] bark has invalid colors ({', '.join(bad)})")
+            return ()
+        return tuple(bark)
 
     def check_names(self, mode: str, names: object) -> dict[str, str]:
         f = "palette.toml"

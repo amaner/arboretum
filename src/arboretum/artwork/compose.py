@@ -1,7 +1,9 @@
 """Compose wallpaper SVGs from species assets.
 
-Assets use semantic colours: ink is `currentColor` and background-coloured
-shapes use the class `paper` (docs/artwork-policy.md). Composition resolves
+Assets use semantic colours: ink is `currentColor`, background-coloured
+shapes use the class `paper`, and polychrome shapes use `bark0`, `bark1`, ...
+filled from the palette's optional `[<mode>.art] bark` list
+(docs/artwork-policy.md). Composition resolves
 both from the species palette and places the asset on the canvas without
 stretching it.
 
@@ -26,6 +28,7 @@ SIDE_MARGIN = 0.03  # of canvas width
 _ROOT = re.compile(r"<svg\b[^>]*>")
 _VIEWBOX = re.compile(r'viewBox="([^"]+)"')
 _PAPER_RULE = re.compile(r"\.paper\{fill:[^}]*\}")
+_BARK_RULE = re.compile(r"\.bark(\d+)\{fill:[^}]*\}")
 
 
 def compose(species: Species, style: str, width: int, height: int, mode: str = "dark") -> str:
@@ -45,6 +48,9 @@ def compose(species: Species, style: str, width: int, height: int, mode: str = "
     vb = [float(v) for v in vb_match.group(1).replace(",", " ").split()]
     body = src[root.end() : src.rindex("</svg>")]
     body = _PAPER_RULE.sub(f".paper{{fill:{paper}}}", body)
+    if palette.bark:
+        # Polychrome artwork: shapes of class barkN take the palette's Nth bark colour.
+        body = _BARK_RULE.sub(lambda m: f".bark{m.group(1)}{{fill:{palette.bark[int(m.group(1)) % len(palette.bark)]}}}", body)
 
     if style == "silhouette":
         x, y, w, h = _place_subject(species, vb, width, height)

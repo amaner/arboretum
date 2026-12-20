@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="308" viewBox="0 0 960 308">
+<title>Deglupta palette</title>
+<rect width="960" height="308" rx="10" fill="#282632"/>
+<rect x="24" y="24" width="72" height="72" rx="6" fill="#282632" stroke="#B5AFBF" stroke-opacity="0.5"/>
+<text x="24" y="113" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#EEE8E5">Violet</text>
+<text x="24" y="126" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#EEE8E5">Obsidian</text>
+<text x="24" y="141" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#B5AFBF">#282632</text>
+<rect x="108" y="24" width="72" height="72" rx="6" fill="#35323F" stroke="#B5AFBF" stroke-opacity="0.5"/>
+<text x="108" y="113" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#EEE8E5">Twilight</text>
+<text x="108" y="126" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#EEE8E5">Bark</text>
+<text x="108" y="141" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#B5AFBF">#35323F</text>
+<rect x="192" y="24" width="72" height="72" rx="6" fill="#484453"/>
+<text x="192" y="113" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#EEE8E5">Mineral</text>
+<text x="192" y="126" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#EEE8E5">Slate</text>
+<text x="192" y="141" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#B5AFBF">#484453</text>
+<rect x="276" y="24" width="72" height="72" rx="6" fill="#EEE8E5"/>
+<text x="276" y="113" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#EEE8E5">Moonlit</text>
+<text x="276" y="126" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#EEE8E5">Ivory</text>
+<text x="276" y="141" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#B5AFBF">#EEE8E5</text>
+<rect x="360" y="24" width="72" height="72" rx="6" fill="#B5AFBF"/>
+<text x="360" y="113" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#EEE8E5">Weathered</text>
+<text x="360" y="126" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#EEE8E5">Silver</text>
+<text x="360" y="141" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#B5AFBF">#B5AFBF</text>
+<rect x="444" y="24" width="72" height="72" rx="6" fill="#B09AC7"/>
+<text x="444" y="113" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#EEE8E5">Bark</text>
+<text x="444" y="126" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#EEE8E5">Amethyst</text>
+<text x="444" y="141" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#B5AFBF">#B09AC7</text>
+<rect x="528" y="24" width="72" height="72" rx="6" fill="#D2BFE5"/>
+<text x="528" y="113" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#EEE8E5">Pale Orchid</text>
+<text x="528" y="141" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#B5AFBF">#D2BFE5</text>
+<rect x="612" y="24" width="72" height="72" rx="6" fill="#85BA9B"/>
+<text x="612" y="113" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#EEE8E5">Young</text>
+<text x="612" y="126" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#EEE8E5">Emerald</text>
+<text x="612" y="141" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#B5AFBF">#85BA9B</text>
+<rect x="696" y="24" width="72" height="72" rx="6" fill="#83B2C7"/>
+<text x="696" y="113" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#EEE8E5">Tropical</text>
+<text x="696" y="126" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#EEE8E5">Azure</text>
+<text x="696" y="141" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#B5AFBF">#83B2C7</text>
+<rect x="780" y="24" width="72" height="72" rx="6" fill="#D2A071"/>
+<text x="780" y="113" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#EEE8E5">Peeling</text>
+<text x="780" y="126" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#EEE8E5">Amber</text>
+<text x="780" y="141" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#B5AFBF">#D2A071</text>
+<rect x="864" y="24" width="72" height="72" rx="6" fill="#85BA9B"/>
+<text x="864" y="113" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#EEE8E5">success</text>
+<text x="864" y="141" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#B5AFBF">#85BA9B</text>
+<text x="24" y="164" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#B5AFBF">terminal: normal / bright</text>
+<rect x="24.0" y="174" width="108.8" height="28" rx="4" fill="#484453"/>
+<rect x="138.8" y="174" width="108.8" height="28" rx="4" fill="#BC7885"/>
+<rect x="253.5" y="174" width="108.8" height="28" rx="4" fill="#85BA9B"/>
+<rect x="368.2" y="174" width="108.8" height="28" rx="4" fill="#D2A071"/>
+<rect x="483.0" y="174" width="108.8" height="28" rx="4" fill="#83B2C7"/>
+<rect x="597.8" y="174" width="108.8" height="28" rx="4" fill="#B09AC7"/>
+<rect x="712.5" y="174" width="108.8" height="28" rx="4" fill="#7DBDB6"/>
+<rect x="827.2" y="174" width="108.8" height="28" rx="4" fill="#D8D2D8"/>
+<rect x="24.0" y="208" width="108.8" height="28" rx="4" fill="#7A7487"/>
+<rect x="138.8" y="208" width="108.8" height="28" rx="4" fill="#DC9AA6"/>
+<rect x="253.5" y="208" width="108.8" height="28" rx="4" fill="#A9D6BA"/>
+<rect x="368.2" y="208" width="108.8" height="28" rx="4" fill="#EAC293"/>
+<rect x="483.0" y="208" width="108.8" height="28" rx="4" fill="#A8D0E2"/>
+<rect x="597.8" y="208" width="108.8" height="28" rx="4" fill="#D2BFE5"/>
+<rect x="712.5" y="208" width="108.8" height="28" rx="4" fill="#A6DDD6"/>
+<rect x="827.2" y="208" width="108.8" height="28" rx="4" fill="#EEE8E5"/>
+<text x="24" y="256" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#B5AFBF">bark</text>
+<rect x="24.0" y="266" width="147.0" height="28" rx="4" fill="#A9D6BA"/>
+<rect x="177.0" y="266" width="147.0" height="28" rx="4" fill="#85BA9B"/>
+<rect x="330.0" y="266" width="147.0" height="28" rx="4" fill="#83B2C7"/>
+<rect x="483.0" y="266" width="147.0" height="28" rx="4" fill="#B09AC7"/>
+<rect x="636.0" y="266" width="147.0" height="28" rx="4" fill="#D2A071"/>
+<rect x="789.0" y="266" width="147.0" height="28" rx="4" fill="#BC7885"/>
+</svg>

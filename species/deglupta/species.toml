@@ -1,0 +1,67 @@
+schema_version = 1
+id = "deglupta"
+name = "Deglupta"
+scientific_name = "Eucalyptus deglupta"
+family = "Myrtaceae"
+region = "Philippines, Indonesia and New Guinea"
+authority = "Blume"
+elevation_m = [0, 1800]
+# One line of progress, shown in the README gallery (`arboretum readme`).
+status = "New: palette in trial on Omarchy 4.6.1; silhouette and herbarium artwork v1"
+
+[morphology]
+growth_form = "very tall, with a straight clear bole of 50-70% of the tree's height and a high, spreading crown"
+trunk = "single, straight, up to 2.4 m across, sometimes with buttresses 3-4 m high"
+branching = "few heavy limbs high on the bole; twigs four-sided, often four-winged"
+foliage = "opposite, ovate to lanceolate leaves with pointed tips, held almost horizontally"
+bark = "smooth, shedding in patches: green where freshly exposed, maturing to yellow, brown and purple"
+
+[assets]
+silhouette = "assets/silhouette.svg"
+specimen = "assets/specimen.svg"
+
+[composition]
+subject_scale = 0.86
+anchor = "left"
+texture_intensity = 0.0
+
+# Facts shown in the theme README and, where `plate` is set, engraved on the
+# herbarium plate. Every fact needs a source; release requires verified = true.
+
+[[fact]]
+text = "The only eucalypt adapted to lowland and lower montane rainforest, from sea level to 1,800 m in the Philippines, Indonesia and New Guinea, where rain exceeds 150 mm in most months."
+plate = "0 – 1 800 m"
+source = "orwa-2009"
+verified = true
+
+[[fact]]
+text = "Its smooth bark sheds in patches. Freshly exposed bark is green, and it matures through yellow and brown to purple, so a single trunk carries every stage at once."
+source = "orwa-2009"
+verified = true
+
+[[fact]]
+text = "A giant pioneer: up to 60 m tall, occasionally 75 m, with a clear trunk making up half or more of its height. It colonises new riverbanks, landslides and volcanic ground, and in New Britain floods sow its seeds on fresh silt."
+source = "orwa-2009"
+verified = true
+
+[[fact]]
+text = "Like every eucalypt, its flower buds are sealed by a lid, the operculum, that falls away as the stamens open. The genus takes its name from it: Greek eu, well, and kalyptos, covered."
+source = "orwa-2009"
+verified = true
+
+[[fact]]
+text = "Planted throughout the wet tropics, yet assessed as Vulnerable in the wild by the IUCN in 2019."
+source = "powo"
+verified = true
+
+[[reference]]
+id = "orwa-2009"
+citation = "Orwa, C., Mutua, A., Kindt, R., Jamnadass, R. & Simons, A. (2009). Eucalyptus deglupta. Agroforestree Database: a tree reference and selection guide, version 4.0. World Agroforestry Centre, Kenya."
+url = "https://apps.worldagroforestry.org/treedb/AFTPDFS/Eucalyptus_deglupta.PDF"
+checked = "2026-12-20: botanic description, biology, ecology, biophysical limits and distribution read"
+
+[[reference]]
+id = "powo"
+citation = "Plants of the World Online. Eucalyptus deglupta Blume. Royal Botanic Gardens, Kew. Accessed 2026-12-20."
+url = "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:592872-1"
+checked = "2026-12-20: IUCN status VU (Hills 2019, e.T61911798A61911825) confirmed via search results citing POWO and the Red List entry"
